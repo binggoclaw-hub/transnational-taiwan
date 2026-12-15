@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企業客戶線上叫件流程原型 | 德安台灣</title>
+  <style>
+    :root {
+      --navy: #0b1622;
+      --gold: #c9971c;
+      --gold-light: #e6b94a;
+      --ink: #263746;
+      --muted: #64748b;
+      --line: #e3e8ed;
+      --paper: #fff;
+      --canvas: #f5f7f9;
+      --success: #176b48;
+      --danger: #a53d31;
+      --shadow: 0 12px 36px rgba(11, 22, 34, .08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink);
+      background: var(--canvas);
+      font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    header {
+      min-height: 82px;
+      padding: 12px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: rgba(255,255,255,.98);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand img { display: block; width: auto; height: 54px; }
+    .header-meta { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; }
+    .prototype-tag {
+      padding: 5px 10px;
+      border: 1px solid #e8d59e;
+      border-radius: 999px;
+      color: #795a0e;
+      background: #fff9e8;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    main { width: min(940px, calc(100% - 32px)); margin: 34px auto 54px; flex: 1; }
+    .page-heading { margin: 0 0 22px; }
+    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 4px 0 6px; color: var(--navy); font-size: clamp(25px, 4vw, 34px); line-height: 1.3; }
+    .page-heading p { margin: 0; color: var(--muted); }
+    .demo-notice {
+      margin: 0 0 24px;
+      padding: 13px 16px;
+      border: 1px solid #ecdcae;
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      background: #fffaf0;
+      color: #66551f;
+      font-size: 14px;
+    }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 22px; }
+    .step {
+      position: relative;
+      padding: 0 8px 13px;
+      border-bottom: 2px solid var(--line);
+      color: #8a96a2;
+      font-size: 13px;
+      text-align: center;
+    }
+    .step span {
+      display: inline-grid;
+      width: 25px;
+      height: 25px;
+      margin-right: 6px;
+      place-items: center;
+      border: 1px solid #cbd3da;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .step.active { border-color: var(--gold); color: var(--navy); font-weight: 700; }
+    .step.active span, .step.done span { border-color: var(--gold); background: var(--gold); color: #fff; }
+    .step.done { border-color: var(--gold); color: var(--muted); }
+    .card {
+      padding: clamp(22px, 5vw, 38px);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; color: var(--navy); font-size: 22px; }
+    .card-intro { margin: 0 0 25px; color: var(--muted); font-size: 14px; }
+    .bank-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .bank-card {
+      min-height: 124px;
+      padding: 20px 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--navy);
+      text-align: left;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .bank-card:hover, .bank-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(11,22,34,.09);
+      outline: none;
+    }
+    .bank-mark {
+      display: inline-grid;
+      min-width: 46px;
+      height: 32px;
+      margin-bottom: 13px;
+      padding: 0 7px;
+      place-items: center;
+      border-radius: 4px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .bank-card[data-bank="hsbc"] .bank-mark { background: #b51f2b; }
+    .bank-card[data-bank="scb"] .bank-mark { background: #138b79; }
+    .bank-name { display: block; font-size: 17px; font-weight: 750; }
+    .bank-note { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .selected-client {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 22px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fbfcfd;
+    }
+    .selected-client .bank-mark { flex: 0 0 auto; margin: 0; }
+    .selected-client strong { display: block; color: var(--navy); }
+    .selected-client small { display: block; color: var(--muted); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 18px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 6px; color: var(--navy); font-size: 13px; font-weight: 700; }
+    .required { color: var(--danger); }
+    input, select, textarea {
+      width: 100%;
+      min-height: 45px;
+      padding: 10px 12px;
+      border: 1px solid #cbd3da;
+      border-radius: 5px;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: 3px solid rgba(201,151,28,.15); }
+    input[readonly] { background: #f1f3f5; color: #596674; }
+    .field-hint { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .form-section-title {
+      grid-column: 1 / -1;
+      margin: 8px 0 -3px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .service-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .service-fieldset legend { margin-bottom: 10px; color: var(--navy); font-size: 16px; font-weight: 800; }
+    .service-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .service-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 67px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .service-option:has(input:checked) { border-color: var(--gold); background: #fffaf0; }
+    .service-option input { width: 17px; min-height: 17px; margin: 2px 0 0; accent-color: var(--gold); }
+    .service-option strong { display: block; color: var(--navy); font-size: 14px; }
+    .service-option small { display: block; color: var(--muted); font-size: 12px; }
+    .zone {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+    .zone-requester { border-color: #ddbd60; background: #fff1c9; }
+    .zone-pickup { border-color: #9dc3e2; background: #dceeff; }
+    .zone-delivery { border-color: #a7cba9; background: #e1f2e3; }
+    .zone-requester .zone-heading { color: #654b08; }
+    .zone-pickup .zone-heading { color: #234b6b; }
+    .zone-delivery .zone-heading { color: #285333; }
+    .pickup-contact-fields .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pickup-notes { grid-column: 1 / -1; }
+    .destination-quantity { grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid var(--line); }
+    .destination-quantity h5 { margin: 0 0 9px; color: var(--navy); font-size: 13px; }
+    .destination-quantity .field { max-width: 260px; }
+    .destination-quantity .field-hint { max-width: 600px; }
+    .zone-delivery .destination-card { background: #fff; }
+    .zone-delivery .destination-intro { color: #53665a; }
+    .zone-delivery .destination-card { border-color: #a7cba9; }
+    .zone-delivery .destination-head h4 { color: #315f42; }
+    .zone-delivery .destination-quantity { border-color: #a7cba9; }
+    .zone-delivery .zone-rule { background: #a7cba9; }
+    .zone .copy-toggle span { line-height: 1.5; }
+    .zone .copy-toggle input { flex: 0 0 16px; }
+    .zone .field input[readonly] {
+      background: rgba(255,255,255,.7);
+    }
+    .zone-heading { margin: 0 0 13px; color: var(--navy); font-size: 17px; font-weight: 800; }
+    .zone .form-grid { gap: 15px 16px; }
+    .copy-toggle { display: flex; align-items: flex-start; gap: 9px; color: var(--ink); font-size: 13px; }
+    .copy-toggle input { width: 16px; min-height: 16px; margin: 3px 0 0; accent-color: var(--gold); }
+    .zone-rule { grid-column: 1 / -1; height: 1px; margin: 0; border: 0; background: var(--line); }
+    .destination-intro { margin: -4px 0 15px; color: var(--muted); font-size: 13px; }
+    .destination-card { margin-bottom: 14px; padding: 16px; border: 1px solid #dfe5ea; border-radius: 6px; background: #fff; }
+    .destination-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .destination-head h4 { margin: 0; color: var(--navy); font-size: 15px; }
+    .destination-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+    .remove-destination { padding: 5px 9px; border: 1px solid #d8dfe5; border-radius: 4px; background: #fff; color: var(--muted); font-size: 12px; }
+    .remove-destination:hover { border-color: var(--danger); color: var(--danger); }
+    .add-destination { margin-top: 2px; }
+    .lookup { position: relative; }
+    .suggestions {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% + 4px);
+      right: 0;
+      left: 0;
+      display: none;
+      max-height: 230px;
+      overflow-y: auto;
+      border: 1px solid #cbd3da;
+      border-radius: 5px;
+      background: #fff;
+      box-shadow: 0 10px 25px rgba(11,22,34,.13);
+    }
+    .suggestions.open { display: block; }
+    .suggestion {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      border: 0;
+      border-bottom: 1px solid #edf0f2;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+    }
+    .suggestion:last-child { border-bottom: 0; }
+    .suggestion:hover, .suggestion:focus { background: #fff9e8; outline: none; }
+    .suggestion strong { display: block; color: var(--navy); font-size: 13px; }
+    .suggestion span { display: block; color: var(--muted); font-size: 12px; }
+    .no-results { padding: 11px 12px; color: var(--muted); font-size: 13px; }
+    .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 25px; }
+    .btn {
+      min-height: 43px;
+      padding: 10px 19px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: #20394f; }
+    .btn-secondary { border-color: #cbd3da; background: #fff; color: var(--navy); }
+    .btn-secondary:hover { border-color: var(--gold); }
+    .btn:disabled { cursor: not-allowed; opacity: .6; }
+    .error { min-height: 22px; margin: 10px 0 0; color: var(--danger); font-size: 13px; }
+    .remember-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 17px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .remember-box input { width: 16px; min-height: 16px; margin: 3px 0 0; accent-color: var(--gold); }
+    .success-panel {
+      padding: 23px;
+      border: 1px solid #b9ddca;
+      border-radius: 7px;
+      background: #f1faf5;
+      color: #284a39;
+    }
+    .success-panel h3 { margin: 0 0 9px; color: var(--success); font-size: 20px; }
+    .success-panel p { margin: 7px 0; }
+    .footer-note { margin: 17px 0 0; color: var(--muted); font-size: 12px; }
+    footer { padding: 18px 20px; background: var(--navy); color: #b6c1cc; text-align: center; font-size: 12px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 650px) {
+      header { min-height: 68px; padding: 10px 16px; }
+      .brand img { height: 43px; }
+      .header-meta { gap: 7px; font-size: 11px; }
+      main { margin-top: 24px; }
+      .bank-grid { grid-template-columns: 1fr; }
+      .bank-card { min-height: 96px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full, .form-section-title { grid-column: auto; }
+      .service-options { grid-template-columns: 1fr; }
+      .zone { grid-column: auto; padding: 14px; }
+      .zone .form-grid { grid-template-columns: 1fr; }
+      .zone .field.full, .zone .form-section-title, .zone-rule { grid-column: auto; }
+      .destination-grid { grid-template-columns: 1fr; }
+      .steps { gap: 3px; }
+      .step { font-size: 11px; }
+      .step span { display: grid; margin: 0 auto 5px; }
+      .actions { align-items: stretch; flex-direction: column-reverse; }
+      .actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html" aria-label="德安台灣首頁">
+      <img src="螢幕擷取畫面_2024-03-04_090807.png" alt="Transnational Group">
+    </a>
+    <div class="header-meta">
+      <span class="prototype-tag">本機流程原型</span>
+      <a href="index.html">回網站首頁</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-heading">
+      <div class="eyebrow">Corporate Courier Service</div>
+      <h1>企業客戶線上叫件</h1>
+      <p>依客戶設定顯示專屬的掛帳欄位與服務需求。</p>
+    </div>
+
+    <div class="demo-notice" id="modeNotice" role="note">
+      <strong>試做畫面，僅供流程討論。</strong>
+      若要實測「寫入 Ragic ＋ 通知 LINE 群組」，請雙擊資料夾內的 <code>啟動本機測試.bat</code> 開啟本頁。
+    </div>
+
+    <div class="steps" aria-label="叫件流程">
+      <div class="step active" id="step1"><span>1</span>選擇客戶</div>
+      <div class="step" id="step2"><span>2</span>進入專屬服務</div>
+      <div class="step" id="step3"><span>3</span>填寫叫件需求</div>
+    </div>
+
+    <section class="card" id="bankScreen">
+      <h2>請選擇您的服務機構</h2>
+      <p class="card-intro">選擇後會進入該客戶專屬的服務入口。</p>
+      <div class="bank-grid" aria-label="服務機構">
+        <button class="bank-card" type="button" data-bank="dbs">
+          <span class="bank-mark">DBS</span>
+          <span class="bank-name">星展銀行</span>
+          <span class="bank-note">DBS Bank</span>
+        </button>
+        <button class="bank-card" type="button" data-bank="scb">
+          <span class="bank-mark">SC</span>
+          <span class="bank-name">渣打銀行</span>
+          <span class="bank-note">Standard Chartered</span>
+        </button>
+        <button class="bank-card" type="button" data-bank="hsbc">
+          <span class="bank-mark">HSBC</span>
+          <span class="bank-name">滙豐銀行</span>
+          <span class="bank-note">HSBC</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card" id="accessScreen" hidden>
+      <h2>客戶專屬入口</h2>
+      <p class="card-intro">先輸入本原型的測試密碼，再核對示範部門與分機。</p>
+      <div class="selected-client">
+        <span class="bank-mark" id="accessMark"></span>
+        <div><strong id="accessName"></strong><small>專屬服務入口</small></div>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="clientPasscode">客戶入口測試密碼 <span class="required">*</span></label>
+          <input id="clientPasscode" type="password" autocomplete="off" required>
+          <span class="field-hint" id="demoPassHint"></span>
+        </div>
+        <div class="field">
+          <label for="departmentAccount">部門帳號 <span class="required">*</span></label>
+          <input id="departmentAccount" autocomplete="off" placeholder="輸入示範部門代號" required>
+          <span class="field-hint" id="demoDepartmentHint"></span>
+        </div>
+        <div class="field">
+          <label for="loginExtension">登入分機 <span class="required">*</span></label>
+          <input id="loginExtension" autocomplete="off" placeholder="輸入示範分機" required>
+          <span class="field-hint" id="demoExtensionHint"></span>
+        </div>
+      </div>
+      <p class="error" id="accessError" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" id="backToBanks">返回選擇客戶</button>
+        <button class="btn btn-primary" type="button" id="enterService">進入專屬服務</button>
+      </div>
+    </section>
+
+    <section class="card" id="bookingScreen" hidden>
+      <h2>服務需求</h2>
+      <p class="card-intro">請確認掛帳資料並填寫叫件資訊。欄位依客戶設定顯示。</p>
+      <div class="selected-client">
+        <span class="bank-mark" id="bookingMark"></span>
+        <div><strong id="bookingName"></strong><small id="bookingSubtitle"></small></div>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="field full">
+            <fieldset class="service-fieldset">
+              <legend>快遞服務</legend>
+              <div class="service-options">
+                <label class="service-option">
+                  <input type="checkbox" name="services" value="urgent">
+                  <span><strong>急件（1～2 小時）</strong><small>依服務範圍與實際營運安排</small></span>
+                </label>
+                <label class="service-option">
+                  <input type="checkbox" name="services" value="sealedBag">
+                  <span><strong>保密袋</strong><small>票據／重要文件</small></span>
+                </label>
+                <label class="service-option">
+                  <input type="checkbox" name="services" value="roundTrip">
+                  <span><strong>來回（A ⇄ B）</strong><small>各送達點完成後回到原收件地 A</small></span>
+                </label>
+                <label class="service-option">
+                  <input type="checkbox" name="services" value="cargo">
+                  <span><strong>貨物（禮盒）箱</strong><small>請填預估箱數；超出部分依現場回報</small></span>
+                </label>
+              </div>
+              <span class="field-hint">可複選；若沒有特殊需求，可不勾選。選取的服務適用於本次叫件的所有送達地點。</span>
+            </fieldset>
+          </div>
+
+          <section class="zone zone-requester" aria-labelledby="zone1Title">
+            <h3 class="zone-heading" id="zone1Title">叫件人與帳務資訊</h3>
+            <div class="form-grid">
+              <div class="field full">
+                <label>登入部門／分機</label>
+                <input id="bookingIdentity" type="text" readonly>
+              </div>
+              <div class="field">
+                <label for="requesterName">叫件人姓名 <span class="required">*</span></label>
+                <input id="requesterName" autocomplete="name" placeholder="請輸入叫件人姓名" required>
+              </div>
+              <div class="field">
+                <label for="requesterPhone">叫件人聯絡電話 <span class="required">*</span></label>
+                <input id="requesterPhone" type="tel" autocomplete="tel" placeholder="請輸入聯絡電話" required>
+              </div>
+              <div class="field" id="costCenterField" hidden>
+                <label for="costCenterSearch">成本中心／掛帳編號 <span class="required">*</span></label>
+                <div class="lookup">
+                  <input id="costCenterSearch" type="text" autocomplete="off" placeholder="輸入關鍵字搜尋" aria-autocomplete="list" aria-expanded="false" aria-controls="costCenterOptions">
+                  <div class="suggestions" id="costCenterOptions" role="listbox"></div>
+                  <input id="costCenterValue" type="hidden" required>
+                </div>
+                <span class="field-hint" id="costCenterHint"></span>
+              </div>
+              <div class="field" id="billingExtensionField" hidden>
+                <label for="billingExtensionSearch">掛帳分機（示範欄位） <span class="required">*</span></label>
+                <div class="lookup">
+                  <input id="billingExtensionSearch" type="text" autocomplete="off" placeholder="輸入分機或關鍵字搜尋" aria-autocomplete="list" aria-expanded="false" aria-controls="billingExtensionOptions">
+                  <div class="suggestions" id="billingExtensionOptions" role="listbox"></div>
+                  <input id="billingExtensionValue" type="hidden" required>
+                </div>
+                <span class="field-hint" id="billingExtensionHint"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="zone zone-pickup" aria-labelledby="zone2Title">
+            <h3 class="zone-heading" id="zone2Title">收件地點與取件安排</h3>
+            <div class="form-grid">
+              <div class="field full">
+                <label class="copy-toggle">
+                  <input id="samePickupContact" type="checkbox">
+                  <span>收件聯絡人同叫件人（不必重填姓名與電話）</span>
+                </label>
+              </div>
+              <div class="field full">
+                <label for="pickupAddress">收件地址／大樓與樓層 <span class="required">*</span></label>
+                <input id="pickupAddress" autocomplete="street-address" placeholder="快遞人員要前往哪裡收件？" required>
+              </div>
+              <div class="field full pickup-contact-fields" id="pickupContactFields">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="pickupContactName">收件聯絡人姓名 <span class="required">*</span></label>
+                    <input id="pickupContactName" autocomplete="name" placeholder="找誰收件？" required>
+                  </div>
+                  <div class="field">
+                    <label for="pickupContactPhone">收件聯絡電話 <span class="required">*</span></label>
+                    <input id="pickupContactPhone" type="tel" autocomplete="tel" placeholder="到場時聯絡電話" required>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pickupDateTime">希望收件日期與時間 <span class="required">*</span></label>
+                <input id="pickupDateTime" type="datetime-local" required>
+                <span class="field-hint">選擇預計前往收件的日期與時間。</span>
+              </div>
+              <div class="field full pickup-notes">
+                <label for="pickupNotes">取件補充說明</label>
+                <textarea id="pickupNotes" placeholder="例如：該時段我不在，請找分機 8888 的陳小姐；或請至收發室取件。"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="zone zone-delivery" aria-labelledby="zone3Title">
+            <h3 class="zone-heading" id="zone3Title">送達地點與收件人資料</h3>
+            <p class="destination-intro">一張叫件單可新增多個送達地點。每個地點分別填寫地址、收件人、聯絡電話與配送件數。</p>
+            <div id="destinationsContainer"></div>
+            <button class="btn btn-secondary add-destination" id="addDestination" type="button">＋新增送達地點</button>
+            <template id="destinationTemplate">
+              <article class="destination-card" data-destination>
+                <div class="destination-head">
+                  <h4>送達地點 <span data-destination-number></span></h4>
+                  <button class="remove-destination" type="button" data-remove-destination>移除此地點</button>
+                </div>
+                <div class="destination-grid">
+                  <div class="field full">
+                    <label for="deliveryAddress">送達地址／大樓與樓層 <span class="required">*</span></label>
+                    <input id="deliveryAddress" data-field="address" autocomplete="street-address" placeholder="快遞人員要送到哪裡？" required>
+                  </div>
+                  <div class="field">
+                    <label for="recipientName">收件人姓名／單位 <span class="required">*</span></label>
+                    <input id="recipientName" data-field="recipient" placeholder="要送給誰？" required>
+                  </div>
+                  <div class="field">
+                    <label for="recipientPhone">到達時聯絡電話 <span class="required">*</span></label>
+                    <input id="recipientPhone" data-field="phone" type="tel" placeholder="送達時要聯絡誰？" required>
+                  </div>
+                  <div class="destination-quantity">
+                    <h5>此送達點配送數量</h5>
+                    <div class="field">
+                      <label for="itemCount">配送數量 <span class="required">*</span></label>
+                      <input id="itemCount" data-field="itemCount" type="number" min="1" value="1" required>
+                    </div>
+                    <span class="field-hint">填寫從收件地送到此地址的總數量，不需分別填保密袋數或禮盒箱數。</span>
+                  </div>
+                  <div class="field full">
+                    <label for="deliveryNotes">送達備註／特殊交付要求</label>
+                    <textarea id="deliveryNotes" data-field="notes" placeholder="例如：可交櫃檯代收，或請交給管理員。"></textarea>
+                  </div>
+                </div>
+              </article>
+            </template>
+            <p class="error" id="destinationError" role="alert"></p>
+            <hr class="zone-rule">
+            <div class="field full" style="margin-top: 14px;">
+              <label for="orderNotes">整張叫件單備註</label>
+              <textarea id="orderNotes" placeholder="填寫適用於所有送達地點的補充說明"></textarea>
+            </div>
+          </section>
+        </div>
+
+        <label class="remember-box">
+          <input id="rememberLocal" type="checkbox">
+          <span><strong>在此瀏覽器記住示範掛帳與服務選項</strong><br>只保存假資料偏好，不保存姓名、電話或地址；僅此瀏覽器可用。</span>
+        </label>
+        <p class="error" id="bookingError" role="alert"></p>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" id="backToAccess">返回上一頁</button>
+          <button class="btn btn-primary" type="submit" id="submitBookingBtn">送出叫件測試</button>
+        </div>
+      </form>
+
+      <div class="success-panel" id="successPanel" hidden aria-live="polite">
+        <h3 id="successTitle">已收到您的服務需求</h3>
+        <p>預約編號：<strong id="demoBookingNumber"></strong></p>
+        <p id="syncStatusDetail">正式版可在 Ragic 寫入成功後顯示這段訊息，並同步通知指定 LINE 群組。</p>
+        <pre id="linePreviewBox" hidden style="margin:12px 0;padding:12px;border:1px solid #cce3d6;border-radius:5px;background:#fff;color:#1f2937;font-size:13px;white-space:pre-wrap;"></pre>
+        <p>如有疑問或需調整，請撥 (02) 2391-4635 #8506～8508。</p>
+        <p class="footer-note" id="successFooterNote">本頁只是介面原型，並未建立真實預約、聯絡任何人或傳送任何資料。</p>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" id="startOver">重新試用</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>德安台灣企業客戶服務流程原型 · 僅供本機測試，不代表正式登入或預約服務</footer>
+
+  <script>
+    const clients = {
+      dbs: {
+        id: "dbs",
+        name: "星展銀行",
+        mark: "DBS",
+        demoPassword: "DBS-DEMO",
+        department: "DEMO-OPS",
+        loginExtension: "EXT-1001",
+        billing: ["costCenter"],
+        costCenters: [
+          { code: "DBS-CC-001", name: "示範營運中心", keywords: "營運 作業" },
+          { code: "DBS-CC-002", name: "示範文件服務", keywords: "文件 配送" },
+          { code: "DBS-CC-003", name: "示範財務部門", keywords: "財務 帳務" }
+        ],
+        billingExtensions: []
+      },
+      scb: {
+        id: "scb",
+        name: "渣打銀行",
+        mark: "SC",
+        demoPassword: "SCB-DEMO",
+        department: "DEMO-FIN",
+        loginExtension: "EXT-2002",
+        billing: ["extension"],
+        costCenters: [],
+        billingExtensions: [
+          { code: "EXT-2002", name: "示範文件服務分機", keywords: "文件 服務" },
+          { code: "EXT-2044", name: "示範營運服務分機", keywords: "營運 服務" }
+        ]
+      },
+      hsbc: {
+        id: "hsbc",
+        name: "滙豐銀行",
+        mark: "HSBC",
+        demoPassword: "HSBC-DEMO",
+        department: "DEMO-CMB",
+        loginExtension: "EXT-3003",
+        billing: ["extension", "costCenter"],
+        costCenters: [
+          { code: "HSBC-CC-101", name: "示範文件處理中心", keywords: "文件 處理" },
+          { code: "HSBC-CC-205", name: "示範營運部門", keywords: "營運 服務" },
+          { code: "HSBC-CC-318", name: "示範財務服務", keywords: "財務 帳務" }
+        ],
+        billingExtensions: [
+          { code: "EXT-3003", name: "示範部門掛帳分機", keywords: "部門 掛帳" },
+          { code: "EXT-3026", name: "示範文件配送分機", keywords: "文件 配送" }
+        ]
+      }
+    };
+
+    const screens = ["bankScreen", "accessScreen", "bookingScreen"].map((id) => document.getElementById(id));
+    let activeClient = null;
+    let verifiedDemoUser = false;
+    let nextDestinationId = 1;
+
+    function showScreen(index) {
+      screens.forEach((screen, screenIndex) => { screen.hidden = screenIndex !== index; });
+      [1, 2, 3].forEach((number, indexInSteps) => {
+        const step = document.getElementById(`step${number}`);
+        step.classList.toggle("active", indexInSteps === index);
+        step.classList.toggle("done", indexInSteps < index);
+      });
+      document.getElementById("step3").classList.toggle("active", index === 2);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetAccessErrors() {
+      document.getElementById("accessError").textContent = "";
+      document.getElementById("clientPasscode").value = "";
+      document.getElementById("departmentAccount").value = "";
+      document.getElementById("loginExtension").value = "";
+    }
+
+    function setClientBrand(prefix) {
+      document.getElementById(`${prefix}Mark`).textContent = activeClient.mark;
+      document.getElementById(`${prefix}Name`).textContent = activeClient.name;
+    }
+
+    document.querySelectorAll(".bank-card").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeClient = clients[button.dataset.bank];
+        setClientBrand("access");
+        document.getElementById("demoPassHint").textContent = `本原型測試密碼：${activeClient.demoPassword}`;
+        document.getElementById("demoDepartmentHint").textContent = `示範部門：${activeClient.department}`;
+        document.getElementById("demoExtensionHint").textContent = `示範分機：${activeClient.loginExtension}`;
+        resetAccessErrors();
+        showScreen(1);
+      });
+    });
+
+    document.getElementById("backToBanks").addEventListener("click", () => {
+      activeClient = null;
+      verifiedDemoUser = false;
+      resetAccessErrors();
+      showScreen(0);
+    });
+
+    document.getElementById("enterService").addEventListener("click", () => {
+      const password = document.getElementById("clientPasscode").value.trim();
+      const department = document.getElementById("departmentAccount").value.trim().toUpperCase();
+      const extension = document.getElementById("loginExtension").value.trim().toUpperCase();
+      if (password !== activeClient.demoPassword) {
+        document.getElementById("accessError").textContent = "測試密碼不符合此客戶的示範設定。";
+        return;
+      }
+      if (department !== activeClient.department || extension !== activeClient.loginExtension) {
+        document.getElementById("accessError").textContent = "部門或分機與此客戶的示範資料不符。";
+        return;
+      }
+      verifiedDemoUser = true;
+      prepareBookingForm();
+      showScreen(2);
+    });
+
+    function renumberDestinations() {
+      const cards = Array.from(document.querySelectorAll("[data-destination]"));
+      cards.forEach((card, index) => {
+        card.querySelector("[data-destination-number]").textContent = index + 1;
+        card.querySelector("[data-remove-destination]").hidden = cards.length === 1;
+      });
+    }
+
+    function configureDestinationCard(card) {
+      card.querySelector("[data-remove-destination]").addEventListener("click", () => {
+        card.remove();
+        renumberDestinations();
+      });
+    }
+
+    function addDestination() {
+      const fragment = document.getElementById("destinationTemplate").content.cloneNode(true);
+      const card = fragment.querySelector("[data-destination]");
+      const id = nextDestinationId++;
+      card.dataset.destinationId = id;
+      card.querySelectorAll("[id]").forEach((element) => { element.id = `${element.id}-${id}`; });
+      card.querySelectorAll("label[for]").forEach((label) => { label.htmlFor = `${label.htmlFor}-${id}`; });
+      configureDestinationCard(card);
+      document.getElementById("destinationsContainer").appendChild(card);
+      renumberDestinations();
+    }
+
+    document.getElementById("addDestination").addEventListener("click", addDestination);
+
+    function clearAutocomplete(inputId, hiddenId, listId) {
+      document.getElementById(inputId).value = "";
+      document.getElementById(hiddenId).value = "";
+      document.getElementById(listId).replaceChildren();
+      document.getElementById(listId).classList.remove("open");
+      document.getElementById(inputId).setAttribute("aria-expanded", "false");
+    }
+
+    function attachAutocomplete(inputId, hiddenId, listId, options) {
+      const input = document.getElementById(inputId);
+      const hidden = document.getElementById(hiddenId);
+      const list = document.getElementById(listId);
+      input.value = "";
+      hidden.value = "";
+
+      function closeList() {
+        list.classList.remove("open");
+        input.setAttribute("aria-expanded", "false");
+      }
+
+      function renderSuggestions() {
+        const query = input.value.trim().toLocaleLowerCase();
+        hidden.value = "";
+        list.replaceChildren();
+        if (!query) {
+          closeList();
+          return;
+        }
+        const matches = options.filter((option) =>
+          `${option.code} ${option.name} ${option.keywords}`.toLocaleLowerCase().includes(query)
+        ).slice(0, 8);
+
+        if (!matches.length) {
+          const empty = document.createElement("div");
+          empty.className = "no-results";
+          empty.textContent = "沒有符合的核准項目，請調整關鍵字。";
+          list.appendChild(empty);
+        } else {
+          matches.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "suggestion";
+            button.id = `${listId}-option-${index}`;
+            button.setAttribute("role", "option");
+            const code = document.createElement("strong");
+            code.textContent = option.code;
+            const name = document.createElement("span");
+            name.textContent = option.name;
+            button.append(code, name);
+            button.addEventListener("click", () => {
+              input.value = `${option.code} — ${option.name}`;
+              hidden.value = option.code;
+              closeList();
+              input.focus();
+            });
+            list.appendChild(button);
+          });
+        }
+        list.classList.add("open");
+        input.setAttribute("aria-expanded", "true");
+      }
+
+      input.addEventListener("input", renderSuggestions);
+      input.addEventListener("focus", () => {
+        if (!hidden.value) renderSuggestions();
+      });
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeList();
+        if (event.key === "Enter" && list.classList.contains("open")) {
+          const first = list.querySelector("button");
+          if (first) {
+            event.preventDefault();
+            first.click();
+          }
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (!input.parentElement.contains(event.target)) closeList();
+      });
+    }
+
+    function prepareBookingForm() {
+      setClientBrand("booking");
+      document.getElementById("bookingSubtitle").textContent = "示範服務入口 · 僅限假資料試用";
+      const needsCostCenter = activeClient.billing.includes("costCenter");
+      const needsExtension = activeClient.billing.includes("extension");
+      document.getElementById("costCenterField").hidden = !needsCostCenter;
+      document.getElementById("billingExtensionField").hidden = !needsExtension;
+      document.getElementById("costCenterValue").required = needsCostCenter;
+      document.getElementById("billingExtensionValue").required = needsExtension;
+      document.getElementById("costCenterSearch").required = needsCostCenter;
+      document.getElementById("billingExtensionSearch").required = needsExtension;
+      document.getElementById("costCenterHint").textContent = needsCostCenter
+        ? `假資料可試輸入：${activeClient.costCenters.map((item) => `${item.code}（${item.name}）`).join("、")}。輸入後請點選下拉結果。`
+        : "";
+      document.getElementById("billingExtensionHint").textContent = needsExtension
+        ? `假資料可試輸入：${activeClient.billingExtensions.map((item) => `${item.code}（${item.name}）`).join("、")}。輸入後請點選下拉結果。`
+        : "";
+      clearAutocomplete("costCenterSearch", "costCenterValue", "costCenterOptions");
+      clearAutocomplete("billingExtensionSearch", "billingExtensionValue", "billingExtensionOptions");
+
+      if (needsCostCenter) {
+        attachAutocomplete("costCenterSearch", "costCenterValue", "costCenterOptions", activeClient.costCenters);
+      }
+      if (needsExtension) {
+        attachAutocomplete("billingExtensionSearch", "billingExtensionValue", "billingExtensionOptions", activeClient.billingExtensions);
+      }
+
+      document.getElementById("bookingForm").hidden = false;
+      document.getElementById("successPanel").hidden = true;
+      document.getElementById("bookingError").textContent = "";
+      document.getElementById("destinationError").textContent = "";
+      document.getElementById("bookingForm").reset();
+      document.getElementById("destinationsContainer").replaceChildren();
+      nextDestinationId = 1;
+      addDestination();
+      document.getElementById("bookingIdentity").value =
+        `部門：${document.getElementById("departmentAccount").value.trim()}　／　分機：${document.getElementById("loginExtension").value.trim()}`;
+      document.getElementById("costCenterValue").value = "";
+      document.getElementById("billingExtensionValue").value = "";
+      document.getElementById("samePickupContact").checked = false;
+      syncPickupContact();
+      restoreLocalPreferences();
+    }
+
+    const preferenceKey = () => `booking-demo:${activeClient.id}:${activeClient.department}`;
+    const preferenceFields = [];
+
+    function restoreLocalPreferences() {
+      document.getElementById("rememberLocal").checked = false;
+      const saved = localStorage.getItem(preferenceKey());
+      if (!saved) return;
+      try {
+        const values = JSON.parse(saved);
+        preferenceFields.forEach((id) => {
+          if (values[id] !== undefined) document.getElementById(id).value = values[id];
+        });
+        const selectedServices = new Set(values.services || []);
+        document.querySelectorAll('input[name="services"]').forEach((input) => {
+          input.checked = selectedServices.has(input.value);
+        });
+        if (values.costCenterCode) {
+          const option = activeClient.costCenters.find((item) => item.code === values.costCenterCode);
+          if (option) {
+            document.getElementById("costCenterSearch").value = `${option.code} — ${option.name}`;
+            document.getElementById("costCenterValue").value = option.code;
+          }
+        }
+        if (values.extensionCode) {
+          const option = activeClient.billingExtensions.find((item) => item.code === values.extensionCode);
+          if (option) {
+            document.getElementById("billingExtensionSearch").value = `${option.code} — ${option.name}`;
+            document.getElementById("billingExtensionValue").value = option.code;
+          }
+        }
+        document.getElementById("rememberLocal").checked = true;
+      } catch (error) {
+        console.error("無法讀取此瀏覽器的原型偏好資料。", error);
+        localStorage.removeItem(preferenceKey());
+        document.getElementById("bookingError").textContent = "無法讀取先前保存的示範偏好，已清除損壞資料。";
+      }
+    }
+
+    document.getElementById("backToAccess").addEventListener("click", () => {
+      document.getElementById("bookingForm").hidden = false;
+      document.getElementById("successPanel").hidden = true;
+      showScreen(1);
+    });
+
+    function syncPickupContact() {
+      const useRequester = document.getElementById("samePickupContact").checked;
+      document.getElementById("pickupContactFields").hidden = useRequester;
+      document.getElementById("pickupContactName").required = !useRequester;
+      document.getElementById("pickupContactPhone").required = !useRequester;
+    }
+
+    document.getElementById("samePickupContact").addEventListener("change", syncPickupContact);
+
+    const isServerMode = window.location.protocol !== "file:";
+
+    async function refreshServerStatus() {
+      const notice = document.getElementById("modeNotice");
+      if (!isServerMode) return;
+      try {
+        const res = await fetch("/api/health", { cache: "no-store" });
+        if (!res.ok) throw new Error("health check failed");
+        const status = await res.json();
+        const readyRagic = status.ragicApiKeyConfigured && status.ragicFieldMapConfigured;
+        const readyLine = status.lineTokenConfigured && status.lineGroupIdConfigured;
+        if (readyRagic && readyLine) {
+          notice.innerHTML = "<strong>本機實測連線中：</strong>送出後將實際寫入 Ragic 測試表單，並同步推播到 LINE 測試群組。";
+        } else {
+          const pending = [];
+          if (!status.ragicApiKeyConfigured) pending.push("Ragic API Key");
+          if (!status.ragicFieldMapConfigured) pending.push("Ragic 欄位對應檔");
+          if (!status.lineTokenConfigured) pending.push("LINE Token");
+          if (!status.lineGroupIdConfigured) pending.push("LINE 群組 ID");
+          notice.innerHTML = `<strong>本機測試伺服器已連線，尚缺設定：</strong>${pending.join("、")}。`;
+        }
+      } catch (err) {
+        notice.innerHTML = "<strong>本機測試模式：</strong>無法連上測試 API（請確認已執行 <code>啟動本機測試.bat</code>）。";
+      }
+    }
+
+    refreshServerStatus();
+
+    document.getElementById("bookingForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submitBtn = document.getElementById("submitBookingBtn");
+      document.getElementById("bookingError").textContent = "";
+      document.getElementById("destinationError").textContent = "";
+      const costCenterValue = document.getElementById("costCenterValue").value;
+      const extensionValue = document.getElementById("billingExtensionValue").value;
+      const costCenterIsValid = !activeClient.billing.includes("costCenter") ||
+        activeClient.costCenters.some((item) => item.code === costCenterValue);
+      const extensionIsValid = !activeClient.billing.includes("extension") ||
+        activeClient.billingExtensions.some((item) => item.code === extensionValue);
+
+      if (!verifiedDemoUser) {
+        document.getElementById("bookingError").textContent = "請重新通過示範入口核對。";
+        showScreen(1);
+        return;
+      }
+      if (!form.reportValidity()) return;
+      if (!costCenterIsValid || !extensionIsValid) {
+        document.getElementById("bookingError").textContent = "請從搜尋結果選擇有效的示範掛帳項目。";
+        return;
+      }
+
+      const destinationCards = Array.from(document.querySelectorAll("[data-destination]"));
+      const serviceOptions = Array.from(document.querySelectorAll('input[name="services"]:checked'))
+        .map((input) => input.value);
+      const eachDestinationHasItems = destinationCards.every((card) =>
+        Number(card.querySelector('[data-field="itemCount"]').value) >= 1
+      );
+      if (!destinationCards.length || !eachDestinationHasItems) {
+        document.getElementById("destinationError").textContent =
+          "請為每個送達地點填寫至少 1 件／箱。";
+        return;
+      }
+
+      if (document.getElementById("rememberLocal").checked) {
+        const values = {};
+        preferenceFields.forEach((id) => { values[id] = document.getElementById(id).value; });
+        values.services = serviceOptions;
+        values.costCenterCode = document.getElementById("costCenterValue").value;
+        values.extensionCode = document.getElementById("billingExtensionValue").value;
+        try {
+          localStorage.setItem(preferenceKey(), JSON.stringify(values));
+        } catch (error) {
+          console.error("無法保存此瀏覽器的原型偏好資料。", error);
+          document.getElementById("bookingError").textContent = "瀏覽器無法保存示範偏好，請取消「記住」後再送出。";
+          return;
+        }
+      } else {
+        localStorage.removeItem(preferenceKey());
+      }
+
+      const useRequesterForPickup = document.getElementById("samePickupContact").checked;
+      const requesterName = document.getElementById("requesterName").value.trim();
+      const requesterPhone = document.getElementById("requesterPhone").value.trim();
+      const payload = {
+        clientId: activeClient.id,
+        clientName: activeClient.name,
+        clientMark: activeClient.mark,
+        department: document.getElementById("departmentAccount").value.trim().toUpperCase(),
+        loginExtension: document.getElementById("loginExtension").value.trim().toUpperCase(),
+        services: serviceOptions,
+        requesterName,
+        requesterPhone,
+        costCenterCode: costCenterValue,
+        billingExtensionCode: extensionValue,
+        pickupAddress: document.getElementById("pickupAddress").value.trim(),
+        pickupContactName: useRequesterForPickup ? requesterName : document.getElementById("pickupContactName").value.trim(),
+        pickupContactPhone: useRequesterForPickup ? requesterPhone : document.getElementById("pickupContactPhone").value.trim(),
+        pickupDateTime: document.getElementById("pickupDateTime").value,
+        pickupNotes: document.getElementById("pickupNotes").value.trim(),
+        destinations: destinationCards.map((card) => ({
+          address: card.querySelector('[data-field="address"]').value.trim(),
+          recipient: card.querySelector('[data-field="recipient"]').value.trim(),
+          phone: card.querySelector('[data-field="phone"]').value.trim(),
+          itemCount: Number(card.querySelector('[data-field="itemCount"]').value) || 1,
+          notes: card.querySelector('[data-field="notes"]').value.trim()
+        })),
+        orderNotes: document.getElementById("orderNotes").value.trim()
+      };
+
+      if (!isServerMode) {
+        const number = `DEMO-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
+        document.getElementById("successTitle").textContent = "模擬完成：已收到您的服務需求";
+        document.getElementById("demoBookingNumber").textContent = number;
+        document.getElementById("syncStatusDetail").textContent = "目前以本機單檔直接開啟，僅做畫面模擬；若要實際寫入 Ragic 與通知 LINE，請使用「啟動本機測試.bat」。";
+        document.getElementById("successFooterNote").textContent = "本頁只是介面原型，並未建立真實預約、聯絡任何人或傳送任何資料。";
+        document.getElementById("bookingForm").hidden = true;
+        document.getElementById("successPanel").hidden = false;
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送出寫入中...";
+      try {
+        const response = await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok) {
+          document.getElementById("bookingError").textContent = result.error || `送出失敗（HTTP ${response.status}）`;
+          return;
+        }
+        document.getElementById("successTitle").textContent = "叫件已送出！";
+        document.getElementById("demoBookingNumber").textContent = result.bookingNumber || `RG-${result.ragic?.ragicId ?? ""}`;
+        const ragicStatusText = `Ragic 寫入成功（紀錄 ID：${result.ragic?.ragicId ?? "已建立"}）`;
+        const lineStatusText = result.line?.ok
+          ? "LINE 測試群組通知已發送"
+          : `LINE 通知未送出（${result.line?.message || "請檢查設定"}）`;
+        document.getElementById("syncStatusDetail").textContent = `${ragicStatusText} ｜ ${lineStatusText}`;
+        const previewBox = document.getElementById("linePreviewBox");
+        if (result.linePreview) {
+          previewBox.textContent = result.linePreview;
+          previewBox.hidden = false;
+        } else {
+          previewBox.hidden = true;
+        }
+        document.getElementById("successFooterNote").textContent = "這是本機測試伺服器送出的真實測試紀錄，可直接到 Ragic 與 LINE 測試群組查看。";
+        document.getElementById("bookingForm").hidden = true;
+        document.getElementById("successPanel").hidden = false;
+        document.getElementById("bookingError").textContent = "";
+        document.getElementById("destinationError").textContent = "";
+      } catch (err) {
+        document.getElementById("bookingError").textContent = "無法連線至本機測試伺服器，請確認「啟動本機測試.bat」視窗仍在執行中。";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送出叫件測試";
+      }
+    });
+
+    document.getElementById("startOver").addEventListener("click", () => {
+      activeClient = null;
+      verifiedDemoUser = false;
+      document.getElementById("bookingForm").reset();
+      document.getElementById("successPanel").hidden = true;
+      document.getElementById("bookingForm").hidden = false;
+      resetAccessErrors();
+      showScreen(0);
+    });
+
+    const localNow = new Date();
+    localNow.setMinutes(localNow.getMinutes() - localNow.getTimezoneOffset());
+    document.getElementById("pickupDateTime").min = localNow.toISOString().slice(0, 16);
+  </script>
+</body>
+</html>

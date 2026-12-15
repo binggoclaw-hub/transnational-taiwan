@@ -1,242 +1,231 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>產品方案 | Transnational Taiwan 德安台灣</title>
-    <style>
-        :root {
-            --primary-color: #0b1622;
-            --secondary-color: #c9971c;
-            --secondary-light: #e6b94a;
-            --bg-light: #f7f8fa;
-            --text-main: #33424f;
-            --text-light: #64748b;
-            --white: #ffffff;
-            --transition: all 0.3s ease;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>產品方案 | 德安台灣</title>
+<style>
+:root {
+  --primary-color: #0b1622;
+  --secondary-color: #c9971c;
+  --secondary-light: #e6b94a;
+  --bg-light: #f7f8fa;
+  --text-main: #33424f;
+  --text-light: #64748b;
+  --border-hair: #e5e9ee;
+}
+* { box-sizing: border-box; }
+body { font-family: 'Helvetica Neue', Helvetica, Arial, '微軟正黑體', sans-serif; margin:0; padding:0; color: var(--text-main); line-height:1.8; background:#fff; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Helvetica Neue', Helvetica, Arial, '微軟正黑體', sans-serif; color: var(--text-main); line-height: 1.6; background-color: var(--white); }
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
-        ul { list-style: none; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+/* 統一白底導覽列 */
+header { background: rgba(255,255,255,0.97); padding:15px 8%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-hair); position:sticky; top:0; z-index:1000; backdrop-filter: blur(6px); }
+.logo { display:flex; align-items:center; text-decoration:none; }
+.header-logo-img { height: 75px; width: auto; display: block; }
+nav { display:flex; align-items:center; }
+nav a { margin:0 16px; text-decoration:none; color: var(--text-main); font-weight:600; font-size:14px; letter-spacing:0.5px; transition:color .25s; }
+nav a:hover, nav a.active { color: var(--secondary-color); }
+.btn-login { background: var(--primary-color); color:#fff !important; padding:10px 24px; border-radius:30px; margin-left:8px !important; font-size:13px !important; }
+.btn-login:hover { background: var(--secondary-color) !important; }
 
-        header { background-color: var(--primary-color); color: var(--white); padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
-        header .container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; }
-        .logo img { height: 42px; }
+/* 頁面標題 Banner */
+.banner {
+    background: linear-gradient(rgba(11, 22, 34, 0.7), rgba(11, 22, 34, 0.7)), url('https://www.transnational-grp.com/wp-content/uploads/2023/02/banner-solutions.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+}
+.banner h1 { font-size: 42px; margin: 0; font-weight: 700; letter-spacing: 2px; }
 
-        nav ul { display: flex; align-items: center; }
-        nav ul li { margin-left: 30px; }
-        nav ul li a:hover { color: var(--secondary-color); }
-        .btn-online { background-color: var(--secondary-color); color: var(--white); padding: 8px 20px; border-radius: 4px; font-weight: 500; }
+section { padding: 80px 8%; }
+.section-title { text-align: center; margin-bottom: 55px; }
+.section-title h2 { font-size: 32px; color: var(--primary-color); margin: 0 0 10px; font-weight: 700; }
+.section-title p { font-size: 15px; color: var(--text-light); margin: 0; }
 
-        .banner {
-            background: linear-gradient(rgba(11, 22, 34, 0.7), rgba(11, 22, 34, 0.7)), url('https://www.transnational-grp.com/wp-content/uploads/2023/02/banner-solutions.jpg');
-            background-size: cover;
-            background-position: center;
-            height: 300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            text-align: center;
-        }
-        .banner h1 { font-size: 42px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+.product-card { background: var(--bg-light); border-radius: 8px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid var(--border-hair); }
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(11,22,34,0.1); }
+.product-img { height: 220px; background-size: cover; background-position: center; }
+.product-info { padding: 25px; text-align: center; }
+.product-info h3 { font-size: 19px; color: var(--primary-color); margin: 0 0 12px; font-weight: 700; }
+.product-info p { font-size: 14px; color: var(--text-light); margin: 0; line-height: 1.6; }
 
-        section { padding: 80px 0; }
-        .section-title { text-align: center; margin-bottom: 60px; }
-        .section-title h2 { font-size: 32px; color: var(--primary-color); }
+.solutions-section { background-color: var(--primary-color); color: #fff; }
+.solutions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; max-width: 1200px; margin: 0 auto; }
+.solution-item { text-align: center; padding: 20px; }
+.solution-item i { font-size: 42px; color: var(--secondary-color); margin-bottom: 16px; display: block; filter: drop-shadow(0 0 4px rgba(230, 185, 74, 0.4)); }
+.solution-item h4 { font-size: 18px; margin: 0 0 10px; font-weight: 700; color: #fff; }
+.solution-item p { font-size: 14px; color: #94a3b8; margin: 0; line-height: 1.6; }
 
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        .product-card { background: var(--bg-light); border-radius: 12px; overflow: hidden; transition: var(--transition); border: 1px solid var(--border-hair); }
-        .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .product-img { height: 220px; background-size: cover; background-position: center; }
-        .product-info { padding: 25px; text-align: center; }
-        .product-info h3 { font-size: 20px; color: var(--primary-color); margin-bottom: 15px; }
-        .product-info p { font-size: 14px; color: var(--text-light); }
+/* 統一企業頁尾 */
+footer { background: var(--primary-color); color:#94a3b8; }
+.footer-top { padding:60px 8% 40px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; }
+.footer-brand p { font-size:14px; color:#94a3b8; margin-top:16px; max-width:320px; }
+.footer-logo-img { width: 100%; max-width: 320px; height: auto; display: block; }
+.footer-col h4 { color:#fff; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin:0 0 18px; font-weight:700; }
+.footer-col ul { list-style:none; margin:0; padding:0; }
+.footer-col li { margin-bottom:10px; }
+.footer-col a { color:#94a3b8; text-decoration:none; font-size:14px; }
+.footer-col a:hover { color: var(--secondary-color); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding:20px 8%; text-align:center; font-size:13px; color:#64748b; }
 
-        .solutions-section { background-color: var(--primary-color); color: var(--white); }
-        .solutions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-        .solution-item { text-align: center; }
-        .solution-item i { font-size: 48px; color: var(--secondary-color); margin-bottom: 20px; }
-        .solution-item h4 { font-size: 20px; margin-bottom: 15px; }
-        .solution-item p { font-size: 14px; opacity: 0.8; }
-
-        footer { background-color: var(--primary-color); color: var(--white); padding: 80px 0 20px; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px; }
-        .footer-col h4 { font-size: 18px; margin-bottom: 25px; color: var(--secondary-color); }
-        .footer-col p { color: rgba(255,255,255,0.7); font-size: 14px; }
-        .footer-links a { color: rgba(255,255,255,0.7); font-size: 14px; }
-        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: rgba(255,255,255,0.5); }
-
-        @media (max-width: 992px) {
-            .solutions-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .solutions-grid { grid-template-columns: 1fr; }
-        }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+@media (max-width: 992px) {
+    .solutions-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+    .solutions-grid { grid-template-columns: 1fr; }
+    nav a:not(.btn-login) { display: none; }
+    .footer-top { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <a href="index.html" class="logo"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663752346972/UtMhcZkYSXunXleZ.jpg" alt="Transnational Group" style="height:42px;"></a>
-            <nav>
-                <ul>
-                    <li><a href="index.html">首頁</a></li>
-                    <li><a href="about.html">關於我們</a></li>
-                    <li><a href="services.html">服務項目</a></li>
-                    <li><a href="global.html">全球據點</a></li>
-                    <li><a href="products.html">產品方案</a></li>
-                    <li><a href="contact.html">聯絡我們</a></li>
-                    <li><a href="portal.html" class="btn-online">線上服務</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<header>
+  <a class="logo" href="index.html">
+    <img class="header-logo-img" src="螢幕擷取畫面_2024-03-04_090807.png" alt="Transnational Group">
+  </a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於我們</a>
+    <a href="services.html">服務項目</a>
+    <a href="global.html">全球據點</a>
+    <a href="products.html" class="active">產品方案</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="portal.html" class="btn-login">線上服務</a>
+  </nav>
+</header>
 
-    <section class="banner">
-        <div class="container">
-            <h1>產品方案 <br><small style="font-size: 0.5em;">Products & Solutions</small></h1>
-        </div>
-    </section>
+<section class="banner">
+    <div class="container">
+        <h1>產品方案 <br><small style="font-size: 0.5em; letter-spacing: 4px; font-weight: 300;">Products & Solutions</small></h1>
+    </div>
+</section>
 
-    <section>
-        <div class="container">
-            <div class="section-title">
-                <h2>專業安全包材</h2>
-                <p>Security Packaging Products</p>
-            </div>
-            <div class="product-grid">
-                <div class="product-card">
-                    <div class="product-img" style="background-image: url('https://www.transnational-grp.com/wp-content/uploads/2023/02/TydenClip-Security-Seal_d.jpg');"></div>
-                    <div class="product-info">
-                        <h3>Security Seals</h3>
-                        <p>TydenClip 安全封條，一次性破壞設計，確保物件未經授權不得開啟。</p>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-img" style="background-image: url('https://www.transnational-grp.com/wp-content/uploads/2023/02/TydenBrooks-Bags-and-Seal.jpg');"></div>
-                    <div class="product-info">
-                        <h3>Security Bag</h3>
-                        <p>TydenBrooks 高強度保密袋，防割防刺穿，專為金融票據設計。</p>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-img" style="background-image: url('https://www.transnational-grp.com/wp-content/uploads/2023/02/TydenBags_d-1.jpg');"></div>
-                    <div class="product-info">
-                        <h3>Medical Carriers</h3>
-                        <p>醫療專用溫控運送袋，確保生物檢體與藥品在適宜環境下傳遞。</p>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-img" style="background-image: url('https://www.transnational-grp.com/wp-content/uploads/2023/02/TydenBags_b-1.jpg');"></div>
-                    <div class="product-info">
-                        <h3>Smart Containers</h3>
-                        <p>FMTec 智能安全箱，結合 RFID 與電子鎖控技術的最高等級防護方案。</p>
-                    </div>
-                </div>
+<section>
+    <div class="section-title">
+        <h2>專業安全包材</h2>
+        <p>Security Packaging Products</p>
+    </div>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-img" style="background-image: url('https://www.transnational-grp.com/wp-content/uploads/2023/02/TydenClip-Security-Seal_d.jpg');"></div>
+            <div class="product-info">
+                <h3>Security Seals</h3>
+                <p>TydenClip 安全封條，一次性破壞設計，確保物件未經授權不得開啟。</p>
             </div>
         </div>
-    </section>
+        <div class="product-card">
+            <div class="product-img" style="background-image: url('https://www.transnational-grp.com/wp-content/uploads/2023/02/TydenBrooks-Bags-and-Seal.jpg');"></div>
+            <div class="product-info">
+                <h3>Security Bag</h3>
+                <p>TydenBrooks 高強度保密袋，防割防刺穿，專為金融票據設計。</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img" style="background-image: url('https://www.transnational-grp.com/wp-content/uploads/2023/02/TydenBags_d-1.jpg');"></div>
+            <div class="product-info">
+                <h3>Medical Carriers</h3>
+                <p>醫療專用溫控運送袋，確保生物檢體與藥品在適宜環境下傳遞。</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img" style="background-image: url('https://www.transnational-grp.com/wp-content/uploads/2023/02/TydenBags_b-1.jpg');"></div>
+            <div class="product-info">
+                <h3>Smart Containers</h3>
+                <p>FMTec 智能安全箱，結合 RFID 與電子鎖控技術的最高等級防護方案。</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <section class="solutions-section">
-        <div class="container">
-            <div class="section-title">
-                <h2 style="color: #fff;">九大核心解決方案</h2>
-                <p style="color: var(--secondary-color);">9 Core Solutions</p>
-            </div>
-            <div class="solutions-grid">
-                <div class="solution-item">
-                    <i class="fas fa-university"></i>
-                    <h4>金融物流</h4>
-                    <p>專業票據、有價證券與現金處理配送。</p>
-                </div>
-                <div class="solution-item">
-                    <i class="fas fa-hospital"></i>
-                    <h4>醫療物流</h4>
-                    <p>檢體、疫苗與高價值藥品之溫控安全運送。</p>
-                </div>
-                <div class="solution-item">
-                    <i class="fas fa-shield-alt"></i>
-                    <h4>安全包材</h4>
-                    <p>提供各式防偽封條與防破壞包裝產品。</p>
-                </div>
-                <div class="solution-item">
-                    <i class="fas fa-microchip"></i>
-                    <h4>智慧系統</h4>
-                    <p>RFID Logi-Q 物件追蹤與資產管理系統。</p>
-                </div>
-                <div class="solution-item">
-                    <i class="fas fa-truck-loading"></i>
-                    <h4>供應鏈管理</h4>
-                    <p>端到端的物流優化與倉儲分撥方案。</p>
-                </div>
-                <div class="solution-item">
-                    <i class="fas fa-desktop"></i>
-                    <h4>收發室外包</h4>
-                    <p>企業收發室專業人力與系統化管理服務。</p>
-                </div>
-                <div class="solution-item">
-                    <i class="fas fa-file-contract"></i>
-                    <h4>文件數位化</h4>
-                    <p>重要文件掃描、索引與電子簽核整合。</p>
-                </div>
-                <div class="solution-item">
-                    <i class="fas fa-user-tie"></i>
-                    <h4>企業禮賓</h4>
-                    <p>高端商務快遞與企業專屬配送專員服務。</p>
-                </div>
-                <div class="solution-item">
-                    <i class="fas fa-leaf"></i>
-                    <h4>永續物流</h4>
-                    <p>ESG 綠色物流方案與循環包材應用。</p>
-                </div>
-            </div>
+<section class="solutions-section">
+    <div class="section-title" style="margin-bottom: 50px;">
+        <h2 style="color: #fff;">九大核心解決方案</h2>
+        <p style="color: var(--secondary-color);">9 Core Solutions</p>
+    </div>
+    <div class="solutions-grid">
+        <div class="solution-item">
+            <i class="fas fa-university"></i>
+            <h4>金融物流</h4>
+            <p>專業票據、有價證券與現金處理配送。</p>
         </div>
-    </section>
+        <div class="solution-item">
+            <i class="fas fa-hospital"></i>
+            <h4>醫療物流</h4>
+            <p>檢體、疫苗與高價值藥品之溫控安全運送。</p>
+        </div>
+        <div class="solution-item">
+            <i class="fas fa-shield-alt"></i>
+            <h4>安全包材</h4>
+            <p>提供各式防偽封條與防破壞包裝產品。</p>
+        </div>
+        <div class="solution-item">
+            <i class="fas fa-microchip"></i>
+            <h4>智慧系統</h4>
+            <p>RFID Logi-Q 物件追蹤與資產管理系統。</p>
+        </div>
+        <div class="solution-item">
+            <i class="fas fa-truck-loading"></i>
+            <h4>供應鏈管理</h4>
+            <p>端到端的物流優化與倉儲分撥方案。</p>
+        </div>
+        <div class="solution-item">
+            <i class="fas fa-desktop"></i>
+            <h4>收發室外包</h4>
+            <p>企業收發室專業人力與系統化管理服務。</p>
+        </div>
+        <div class="solution-item">
+            <i class="fas fa-file-contract"></i>
+            <h4>文件數位化</h4>
+            <p>重要文件掃描、索引與電子簽核整合。</p>
+        </div>
+        <div class="solution-item">
+            <i class="fas fa-user-tie"></i>
+            <h4>企業禮賓</h4>
+            <p>高端商務快遞與企業專屬配送專員服務。</p>
+        </div>
+        <div class="solution-item">
+            <i class="fas fa-leaf"></i>
+            <h4>永續物流</h4>
+            <p>ESG 綠色物流方案與循環包材應用。</p>
+        </div>
+    </div>
+</section>
 
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4 class="logo"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663752346972/UtMhcZkYSXunXleZ.jpg" alt="Transnational Group" style="height:42px;"></h4>
-                    <p>新加坡商德安中華有限公司台灣分公司，專業金融物流服務領導者，深耕台灣四十載。</p>
-                </div>
-                <div class="footer-col">
-                    <h4>核心服務</h4>
-                    <ul class="footer-links">
-                        <li><a href="services.html#service1">銀行文件遞送</a></li>
-                        <li><a href="services.html#service2">GDM 快遞服務</a></li>
-                        <li><a href="services.html#service3">智能安全箱</a></li>
-                        <li><a href="services.html#service4">收發室管理</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>快速連結</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">首頁</a></li>
-                        <li><a href="about.html">關於我們</a></li>
-                        <li><a href="contact.html">服務據點</a></li>
-                        <li><a href="portal.html">線上服務</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>聯絡我們</h4>
-                    <p>台北總部：台北市中正區青島東路7號3樓</p>
-                    <p>電話：(02) 2351-0808</p>
-                    <p>Email: bing.chuang@transnational-grp.com</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                &copy; 2026 新加坡商德安中華有限公司台灣分公司 Transnational Taiwan. All Rights Reserved.
-            </div>
-        </div>
-    </footer>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img class="footer-logo-img" src="螢幕擷取畫面_2024-03-04_090807.png" alt="Transnational Group">
+      <p>新加坡商德安中華有限公司台灣分公司，深耕金融安全物流領域超過四十年，是台灣金融業最值得信賴的合作夥伴。</p>
+    </div>
+    <div class="footer-col">
+      <h4>核心服務</h4>
+      <ul>
+        <li><a href="services.html#bank-courier">銀行有價證券文件遞送</a></li>
+        <li><a href="services.html#gdm">非固定快遞服務（GDM）</a></li>
+        <li><a href="services.html#fmtec">FMTec 智能安全箱</a></li>
+        <li><a href="services.html#mailroom">收發室管理服務</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>快速連結</h4>
+      <ul>
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="global.html">全球據點</a></li>
+        <li><a href="products.html">產品方案</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 新加坡商德安中華有限公司 台灣分公司 All Rights Reserved．transnational.com.tw</div>
+</footer>
 
 </body>
 </html>

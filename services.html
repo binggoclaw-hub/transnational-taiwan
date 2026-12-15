@@ -1,453 +1,249 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>服務項目 | Transnational Taiwan 德安台灣</title>
-    <style>
-        :root {
-            --primary-color: #0b1622;
-            --secondary-color: #c9971c;
-            --secondary-light: #e6b94a;
-            --bg-light: #f7f8fa;
-            --text-main: #33424f;
-            --text-light: #64748b;
-            --border-hair: #e5e9ee;
-            --white: #ffffff;
-            --transition: all 0.3s ease;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服務項目 | 德安台灣</title>
+<style>
+:root {
+  --primary-color: #0b1622;
+  --secondary-color: #c9971c;
+  --secondary-light: #e6b94a;
+  --bg-light: #f7f8fa;
+  --text-main: #33424f;
+  --text-light: #64748b;
+  --border-hair: #e5e9ee;
+}
+* { box-sizing: border-box; }
+body { font-family: 'Helvetica Neue', Helvetica, Arial, '微軟正黑體', sans-serif; margin:0; padding:0; color: var(--text-main); line-height:1.8; background:#fff; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Helvetica Neue', Helvetica, Arial, '微軟正黑體', sans-serif; color: var(--text-main); line-height: 1.6; background-color: var(--white); scroll-behavior: smooth; }
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
-        ul { list-style: none; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+/* 統一白底導覽列 */
+header { background: rgba(255,255,255,0.97); padding:15px 8%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-hair); position:sticky; top:0; z-index:1000; backdrop-filter: blur(6px); }
+.logo { display:flex; align-items:center; text-decoration:none; }
+.header-logo-img { height: 75px; width: auto; display: block; }
+nav { display:flex; align-items:center; }
+nav a { margin:0 16px; text-decoration:none; color: var(--text-main); font-weight:600; font-size:14px; letter-spacing:0.5px; transition:color .25s; }
+nav a:hover, nav a.active { color: var(--secondary-color); }
+.btn-login { background: var(--primary-color); color:#fff !important; padding:10px 24px; border-radius:30px; margin-left:8px !important; font-size:13px !important; }
+.btn-login:hover { background: var(--secondary-color) !important; }
 
-        header { background-color: var(--primary-color); color: var(--white); padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
-        header .container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; }
-        .logo img { height: 42px; mix-blend-mode: screen; }
+.page-banner { background: var(--primary-color); padding:70px 8% 50px; text-align:center; }
+.page-banner .eyebrow { color: var(--secondary-light); font-size:13px; font-weight:700; letter-spacing:4px; text-transform:uppercase; margin-bottom:14px; }
+.page-banner h1 { color:#fff; font-size:34px; margin:0; font-weight:700; }
 
-        nav ul { display: flex; align-items: center; }
-        nav ul li { margin-left: 30px; }
-        nav ul li a:hover { color: var(--secondary-color); }
-        .btn-online { background-color: var(--secondary-color); color: var(--white); padding: 8px 20px; border-radius: 4px; font-weight: 500; }
+.jump-nav { position:sticky; top:105px; background:#fff; border-bottom:1px solid var(--border-hair); z-index:900; display:flex; justify-content:center; gap:8px; padding:14px 8%; flex-wrap:wrap; }
+.jump-nav a { text-decoration:none; color: var(--primary-color); font-size:13.5px; font-weight:600; padding:8px 18px; border-radius:30px; border:1px solid var(--border-hair); transition: all .25s; }
+.jump-nav a:hover { border-color: var(--secondary-color); color: var(--secondary-color); }
 
-        .banner {
-            background: linear-gradient(rgba(11, 22, 34, 0.7), rgba(11, 22, 34, 0.7)), url('https://binggoclaw-hub.github.io/transnational-taiwan/01_%E5%8F%B0%E7%81%A3%E5%88%86%E5%85%AC%E5%8F%B8_%E5%A4%96%E5%8B%99%E4%BA%BA%E5%93%A1%E8%88%87%E8%BB%8A%E8%BC%9B.png');
-            background-size: cover;
-            background-position: center;
-            height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-        }
+section.service-block { padding:80px 8%; border-bottom:1px solid var(--border-hair); scroll-margin-top:160px; }
+section.service-block:nth-child(even) { background: var(--bg-light); }
+.svc-head { display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+.svc-head .num { color: var(--secondary-color); font-weight:800; font-size:14px; letter-spacing:2px; }
+.svc-head h2 { margin:0; color: var(--primary-color); font-size:26px; }
+.svc-intro { color: var(--text-light); font-size:15.5px; max-width:720px; margin-bottom:30px; }
+.svc-grid { display:flex; gap:44px; flex-wrap:wrap; align-items:flex-start; }
+.svc-img { flex:1; min-width:280px; }
 
-        .banner h1 { font-size: 36px; }
+/* 針對快遞員照片的質感微調樣式 */
+.svc-img img.refined-photo { 
+  width: 100%; 
+  border-radius: 8px; 
+  box-shadow: 0 20px 40px rgba(11,22,34,.12); 
+  border: 1px solid var(--border-hair);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.svc-img img.refined-photo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 50px rgba(11,22,34,.18);
+}
 
-        .sticky-nav {
-            background: var(--white);
-            border-bottom: 1px solid var(--border-hair);
-            position: sticky;
-            top: 74px;
-            z-index: 999;
-            padding: 15px 0;
-        }
+.svc-img img { width:100%; border-radius:4px; box-shadow:0 15px 30px rgba(11,22,34,.1); }
+.svc-detail { flex:1.3; min-width:300px; }
+.svc-detail h3 { color: var(--primary-color); font-size:16px; margin:0 0 12px; }
+.svc-detail ul { margin:0 0 22px; padding-left:18px; color: var(--text-light); font-size:14.5px; }
+.svc-detail li { margin-bottom:9px; }
+.svc-note { color: var(--text-light); font-style:italic; font-size:13.5px; }
+.svc-table { width:100%; border-collapse:collapse; margin-bottom:22px; font-size:14px; }
+.svc-table th, .svc-table td { padding:10px 12px; border-bottom:1px solid var(--border-hair); text-align:left; }
+.svc-table th { background:#fff; color: var(--primary-color); font-weight:700; font-size:12.5px; letter-spacing:.5px; }
 
-        .sticky-nav ul { display: flex; justify-content: center; gap: 30px; }
-        .sticky-nav a { font-weight: 500; color: var(--text-main); }
-        .sticky-nav a:hover { color: var(--secondary-color); }
+/* 統一企業頁尾 */
+footer { background: var(--primary-color); color:#94a3b8; }
+.footer-top { padding:60px 8% 40px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; }
+.footer-brand p { font-size:14px; color:#94a3b8; margin-top:16px; max-width:320px; }
+.footer-logo-img { width: 100%; max-width: 320px; height: auto; display: block; }
+.footer-col h4 { color:#fff; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin:0 0 18px; font-weight:700; }
+.footer-col ul { list-style:none; margin:0; padding:0; }
+.footer-col li { margin-bottom:10px; }
+.footer-col a { color:#94a3b8; text-decoration:none; font-size:14px; }
+.footer-col a:hover { color: var(--secondary-color); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding:20px 8%; text-align:center; font-size:13px; color:#64748b; }
 
-        .service-section { padding: 100px 0; border-bottom: 1px solid var(--border-hair); }
-        .service-section:nth-child(even) { background-color: var(--bg-light); }
-        
-        .service-header { display: flex; align-items: center; margin-bottom: 40px; }
-        .service-num { font-size: 60px; font-weight: 800; color: rgba(201, 151, 28, 0.2); margin-right: 20px; line-height: 1; }
-        .service-title h2 { font-size: 32px; color: var(--primary-color); }
-
-        .service-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-        .service-desc p { margin-bottom: 20px; font-size: 17px; }
-        .service-img img { width: 100%; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 20px; }
-        
-        .service-details { background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-        .service-details h4 { margin-bottom: 20px; color: var(--secondary-color); border-bottom: 2px solid var(--bg-light); padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
-        .service-details ul li { margin-bottom: 12px; padding-left: 25px; position: relative; list-style: none; }
-        .service-details ul li i { position: absolute; left: 0; top: 5px; color: var(--secondary-color); font-size: 14px; }
-
-        .process-flow { display: flex; justify-content: space-between; margin-top: 40px; position: relative; padding: 20px 0; }
-        .process-flow::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: var(--border-hair); z-index: 0; transform: translateY(-50%); }
-        .process-step { position: relative; z-index: 1; background: var(--white); border: 2px solid var(--secondary-color); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--secondary-color); }
-        .process-text { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--primary-color); }
-        
-        .icon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px; }
-        .icon-item { text-align: center; padding: 20px; background: var(--bg-light); border-radius: 8px; }
-        .icon-item i { font-size: 32px; color: var(--secondary-color); margin-bottom: 10px; display: block; }
-        .icon-item span { font-size: 14px; font-weight: 500; color: var(--primary-color); }
-
-        .advantage-box { background: #f0f4f8; padding: 20px; border-radius: 6px; margin-top: 20px; }
-        .advantage-box h5 { color: var(--primary-color); margin-bottom: 10px; font-size: 16px; }
-
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--white); }
-        table th, table td { border: 1px solid var(--border-hair); padding: 12px; text-align: left; font-size: 14px; }
-        table th { background-color: var(--primary-color); color: var(--white); }
-
-        footer { background-color: var(--primary-color); color: var(--white); padding: 80px 0 20px; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px; }
-        .footer-col h4 { font-size: 18px; margin-bottom: 25px; color: var(--secondary-color); }
-        .footer-col p { color: rgba(255,255,255,0.7); font-size: 14px; }
-        .footer-links a { color: rgba(255,255,255,0.7); font-size: 14px; }
-        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: rgba(255,255,255,0.5); }
-
-        @media (max-width: 768px) {
-            header .container { flex-direction: column; }
-            nav ul { margin-top: 20px; }
-            .sticky-nav ul { flex-direction: column; text-align: center; gap: 10px; }
-            .service-content { grid-template-columns: 1fr; }
-            .service-header { flex-direction: column; align-items: flex-start; }
-            .process-flow { flex-direction: column; align-items: flex-start; gap: 40px; padding-left: 20px; }
-            .process-flow::before { left: 38px; top: 0; bottom: 0; width: 2px; height: 100%; transform: none; }
-            .process-text { left: 60px; top: 50%; transform: translateY(-50%); }
-        }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+@media (max-width:900px) {
+  .footer-top { grid-template-columns:1fr; }
+  nav a:not(.btn-login) { display:none; }
+}
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <a href="index.html" class="logo"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663752346972/UtMhcZkYSXunXleZ.jpg" alt="Transnational Group" style="height:42px;"></a>
-            <nav>
-                <ul>
-                    <li><a href="index.html">首頁</a></li>
-                    <li><a href="about.html">關於我們</a></li>
-                    <li><a href="services.html">服務項目</a></li>
-                    <li><a href="global.html">全球據點</a></li>
-                    <li><a href="products.html">產品方案</a></li>
-                    <li><a href="contact.html">聯絡我們</a></li>
-                    <li><a href="portal.html" class="btn-online">線上服務</a></li>
-                </ul>
-</nav>
-        </div>
-    </header>
+<header>
+  <a class="logo" href="index.html">
+    <img class="header-logo-img" src="螢幕擷取畫面_2024-03-04_090807.png" alt="Transnational Group">
+  </a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於我們</a>
+    <a href="services.html" class="active">服務項目</a>
+    <a href="global.html">全球據點</a>
+    <a href="products.html">產品方案</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="portal.html" class="btn-login">線上服務</a>
+  </nav>
+</header>
 
-    <section class="banner">
-        <div class="container">
-            <h1>服務項目 <br><small style="font-size: 0.5em;">Our Services</small></h1>
-        </div>
-    </section>
+<div class="page-banner">
+  <p class="eyebrow">Trusted Solutions</p>
+  <h1>服務項目</h1>
+</div>
 
-    <nav class="sticky-nav">
-        <div class="container">
-            <ul>
-                <li><a href="#service1">銀行文件遞送</a></li>
-                <li><a href="#service2">非固定快遞 (GDM)</a></li>
-                <li><a href="#service3">智能安全箱</a></li>
-                <li><a href="#service4">收發室管理</a></li>
-            </ul>
-        </div>
-    </nav>
+<div class="jump-nav">
+  <a href="#bank-courier">銀行有價證券文件遞送</a>
+  <a href="#gdm">非固定快遞服務（GDM）</a>
+  <a href="#fmtec">FMTec 智能安全箱</a>
+  <a href="#mailroom">收發室管理服務</a>
+</div>
 
-    <section id="service1" class="service-section">
-        <div class="container">
-            <div class="service-header">
-                <div class="service-num">01</div>
-                <div class="service-title">
-                    <h2>銀行有價證券文件遞送</h2>
-                </div>
-            </div>
-            <div class="service-content">
-                <div class="service-desc">
-                    <div class="service-img">
-                        <img src="https://binggoclaw-hub.github.io/transnational-taiwan/05_%E6%96%87%E4%BB%B6%E8%99%95%E7%90%86%E5%AE%A4%E5%AF%A6%E6%99%AF.png" alt="銀行文件處理">
-                    </div>
-                    <p>這是德安台灣的核心競爭力，專為金融機構設計的極高安全等級配送服務。我們理解每一份文件與證券的價值，因此建立了業界最嚴苛的運送標準。</p>
-                    
-                    <h5 style="margin-top: 30px; color: var(--primary-color);">我們遞送的物件類型：</h5>
-                    <div class="icon-grid">
-                        <div class="icon-item">
-                            <i class="fas fa-money-check-alt"></i>
-                            <span>銀行票據與有價證券<br>(含現金禮券)</span>
-                        </div>
-                        <div class="icon-item">
-                            <i class="fas fa-user-shield"></i>
-                            <span>個資法相關文件<br>(徵信授信文件)</span>
-                        </div>
-                        <div class="icon-item">
-                            <i class="fas fa-file-contract"></i>
-                            <span>各家保險公司保單</span>
-                        </div>
-                        <div class="icon-item">
-                            <i class="fas fa-gem"></i>
-                            <span>高價值、機密文件與物件</span>
-                        </div>
-                    </div>
+<section class="service-block" id="bank-courier">
+  <div class="svc-head"><span class="num">01</span><h2>銀行有價證券文件遞送服務</h2></div>
+  <p class="svc-intro">金融機構每日往來的票據、有價證券與重要文件，承載的是客戶的信任。德安台灣秉持「袋不離身」的核心政策，提供銀行業界最高規格的安全遞送服務。</p>
+  <div class="svc-grid">
+    <div class="svc-img"><img src="快遞員.png" alt="銀行有價證券文件遞送" class="refined-photo"></div>
+    <div class="svc-detail">
+      <h3>核心保障</h3>
+      <ul>
+        <li>袋不離身政策：外務人員全程隨身攜帶重要文件，絕不放置於機車車廂，避免遺失風險，同時符合個資法規範</li>
+        <li>Envopak國際保密袋／鎖：採用英國原廠保密袋與保密鎖，遞送過程全程高規格封緘，交付點前不得拆封</li>
+        <li>雙重簽收機制：交接明細表＋保密鎖號碼核對，寄件與收件雙方皆須簽章確認</li>
+        <li>內外部稽核：每月電話路線抽查、巡查路線、保密鎖控管；每年舉辦一次緊急應變計畫演練（BCP Plan）</li>
+        <li>內部緊急通報機制：如遇突發狀況，第一時間啟動內部通報與搜尋流程，將風險降到最低</li>
+      </ul>
+      <p class="svc-note">適用對象：銀行分行間票據遞送、金融機構委託之文件分送業務</p>
+    </div>
+  </div>
+</section>
 
-                    <div class="advantage-box">
-                        <h5><i class="fas fa-users"></i> 適用對象</h5>
-                        <p>銀行分行間票據遞送、有價證券（含現金禮券）遞送、個資法相關文件（信用卡申請、貸款/房貸/信貸徵信授信文件）、各家保險公司保單運送、凡屬高價值、有價、貴重或機密之文件與物件。</p>
-                    </div>
-                </div>
-                <div class="service-details">
-                    <h4><i class="fas fa-lock"></i> 核心保障機制</h4>
-                    <ul>
-                        <li><i class="fas fa-shield-alt"></i> <strong>核心保障：</strong> 確保金融資產在傳遞過程中的絕對完整性。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>袋不離身政策：</strong> 配送人員在運輸過程中確保文件袋全程隨身。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>Envopak 國際保密袋／鎖：</strong> 使用專利安全鎖與一次性封條，防止未授權開啟。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>雙方簽核機制：</strong> 交接明細表＋保密鎖號碼核對，寄件與收件雙方皆須簽章確認。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>內外部稽核：</strong> 定期進行隨機路測與安全檢查，確保流程落實。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>交控中心即時任務掌控：</strong> 掌握每一趟配送任務的進度與狀態，確保準時送達。</li>
-                    </ul>
+<section class="service-block" id="gdm">
+  <div class="svc-head"><span class="num">02</span><h2>非固定快遞服務（GDM）</h2></div>
+  <p class="svc-intro">因應客戶臨時性、非固定路線的取送件需求，德安台灣提供彈性的非固定快遞服務。相較於一般坊間快遞著重時效競賽，德安更專注於有價證券、貴重物件與重要文件運送過程中的安全防護與控管機制。</p>
+  <div class="svc-grid">
+    <div class="svc-img"><img src="01_台灣分公司_外務人員與車輛.png" alt="非固定快遞服務"></div>
+    <div class="svc-detail">
+      <h3>送達時間參考</h3>
+      <table class="svc-table">
+        <tr><th>地區</th><th>一般件</th></tr>
+        <tr><td>台北市、新北市</td><td>4小時內</td></tr>
+        <tr><td>跨區外縣市</td><td>隔日中午前</td></tr>
+        <tr><td>特殊區域</td><td>5小時內</td></tr>
+      </table>
+      <h3>叫件方式</h3>
+      <ul>
+        <li>非固定式：客戶每小時以Email方式提出需求，再以電話確認</li>
+        <li>固定式：事先約定定時、定點，簽訂服務協議書，每月提供報表</li>
+      </ul>
+      <h3>安全配送工具與防護機制</h3>
+      <ul>
+        <li>破壞袋：一次性使用、輕度防濕，收件同時即完成包裝，印製流水編號提供追蹤查詢</li>
+        <li>保密袋／保密鎖扣：確保運送過程袋不離身、原封不動送達</li>
+        <li>GPS安全箱定位機制：全程定位追蹤，掌握運送軌跡與狀態</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-                    <h4 style="margin-top: 30px;"><i class="fas fa-stream"></i> 服務流程</h4>
-                    <div class="process-flow">
-                        <div class="process-step">1 <span class="process-text">客戶委託</span></div>
-                        <div class="process-step">2 <span class="process-text">專人到點收件</span></div>
-                        <div class="process-step">3 <span class="process-text">保密袋封緘</span></div>
-                        <div class="process-step">4 <span class="process-text">全程袋不離身</span></div>
-                        <div class="process-step">5 <span class="process-text">雙方簽核確認</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="service-block" id="fmtec">
+  <div class="svc-head"><span class="num">03</span><h2>FMTec 智能安全箱</h2></div>
+  <p class="svc-intro">針對高價值、高機密的運送需求，德安台灣獨家代理FMTec智能安全防護裝載箱，採德國軍事規格設計，經電擊、破壞等多項測試，提供業界最高等級的實體安全防護。</p>
+  <div class="svc-grid">
+    <div class="svc-img"><img src="07_FMTec智能安全箱實體照.png" alt="FMTec智能安全箱"></div>
+    <div class="svc-detail">
+      <h3>核心特點</h3>
+      <ul>
+        <li>雙重管控：密碼監控＋RFID感應卡雙重驗證，開箱需同時具備卡片與專屬密碼</li>
+        <li>PEND專利技術：具發報警示與開關箱時間提醒功能，異常開啟即時示警</li>
+        <li>完整稽核紀錄：可存取500筆開關箱紀錄，系統導出資料不可竄改</li>
+        <li>RFID雙內碼管控卡：市面上無法複製，杜絕偽卡風險</li>
+        <li>封閉式管理軟體：無開放介面，降低資訊外洩疑慮</li>
+      </ul>
+      <h3>適用場景</h3>
+      <ul>
+        <li>票據與重要文件運輸安全管理（區域監控、階層管理、責任區分）</li>
+        <li>磁帶／磁盤業務運送（協助金融機構高機密性遞送，搭配緊急應變計畫）</li>
+        <li>高價值產品、金銀珠寶飾品運輸防護</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <section id="service2" class="service-section">
-        <div class="container">
-            <div class="service-header">
-                <div class="service-num">02</div>
-                <div class="service-title">
-                    <h2>非固定快遞服務 (GDM)</h2>
-                </div>
-            </div>
-            <div class="service-content">
-                <div class="service-desc">
-                    <div class="service-img">
-                        <img src="https://binggoclaw-hub.github.io/transnational-taiwan/01_%E5%8F%B0%E7%81%A3%E5%88%86%E5%85%AC%E5%8F%B8_%E5%A4%96%E5%8B%99%E4%BA%BA%E5%93%A1%E8%88%87%E8%BB%8A%E8%BC%9B.png" alt="GDM 快遞服務">
-                    </div>
-                    <p>General Delivery Management (GDM) 提供更具彈性的快遞選擇，適合非例行性的文件或包裹遞送需求。</p>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>服務類型</th>
-                                <th>送達時間</th>
-                                <th>範圍</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>台北市區急件</td>
-                                <td>4 小時內</td>
-                                <td>台北/新北核心區</td>
-                            </tr>
-                            <tr>
-                                <td>跨區一般件</td>
-                                <td>隔日送達</td>
-                                <td>全台主要城市</td>
-                            </tr>
-                            <tr>
-                                <td>特殊專車</td>
-                                <td>約定時間</td>
-                                <td>全台指定地點</td>
-                            </tr>
-                        </tbody>
-                    </table>
+<section class="service-block" id="mailroom">
+  <div class="svc-head"><span class="num">04</span><h2>收發室管理服務</h2></div>
+  <p class="svc-intro">德安台灣為企業客戶提供專業的收發室管理服務，涵蓋進出件管理、內部傳遞、郵資核算與收發室顧問規劃，協助客戶降低內部行政負擔、提升管理效率。</p>
+  <div class="svc-grid">
+    <div class="svc-img">
+      <img src="09_收發室作業實景_分揀.png" alt="收發室作業實景分揀" style="margin-bottom: 24px;">
+      <img src="05_文件處理室實景.png" alt="收發室管理服務">
+    </div>
+    <div class="svc-detail">
+      <h3>進出件管理</h3>
+      <ul>
+        <li>條碼掃描，郵件全程追蹤（MMS系統）</li>
+        <li>依樓層、部門進行郵件分揀</li>
+        <li>郵件分析系統，提供管理報表</li>
+      </ul>
+      <h3>內部傳遞</h3>
+      <ul>
+        <li>依樓層、部門固定時間分發</li>
+        <li>系統簽收條紀錄，權責清楚</li>
+        <li>內部信箱收集出件</li>
+      </ul>
+      <h3>收發室顧問</h3>
+      <ul>
+        <li>替客戶端設計、規劃專屬收發室空間</li>
+        <li>軟硬體安裝（鴿式架、分揀站等）</li>
+        <li>提供On-Site（客戶提供場地、德安派駐人員）與Off-Site（德安作業中心集中處理）兩種服務模式</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-                    <div class="icon-grid">
-                        <div class="icon-item">
-                            <i class="fas fa-bolt"></i>
-                            <span>極速響應</span>
-                        </div>
-                        <div class="icon-item">
-                            <i class="fas fa-map-marked-alt"></i>
-                            <span>全台覆蓋</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="service-details">
-                    <h4><i class="fas fa-shipping-fast"></i> 服務優勢</h4>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> <strong>多樣化叫件方式：</strong> 提供非固定式（隨叫隨到）與固定式（預約派送）服務。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>安全配送工具：</strong> 使用高強度破壞袋、保密袋／保密鎖扣。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>專業防護：</strong> 針對重要文件與貴重物品提供安全包裝與運送防護。</li>
-                    </ul>
-
-                    <h4 style="margin-top: 30px;"><i class="fas fa-stream"></i> 叫件流程</h4>
-                    <div class="process-flow">
-                        <div class="process-step">1 <span class="process-text">客戶提出需求</span></div>
-                        <div class="process-step">2 <span class="process-text">系統派單</span></div>
-                        <div class="process-step">3 <span class="process-text">專人到點收件</span></div>
-                        <div class="process-step">4 <span class="process-text">安全配送</span></div>
-                        <div class="process-step">5 <span class="process-text">簽收確認</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="service3" class="service-section">
-        <div class="container">
-            <div class="service-header">
-                <div class="service-num">03</div>
-                <div class="service-title">
-                    <h2>FMTec 智能安全箱</h2>
-                </div>
-            </div>
-            <div class="service-content">
-                <div class="service-desc">
-                    <div class="service-img">
-                        <img src="https://binggoclaw-hub.github.io/transnational-taiwan/07_FMTec%E6%99%BA%E8%83%BD%E5%AE%89%E5%85%A8%E7%AE%B1%E5%AF%A6%E9%AB%94%E7%85%A7.png" alt="FMTec 智能安全箱">
-                    </div>
-                    <p>針對高價值、高機密的運送需求，德安台灣獨家代理奧地利 FMTec GmbH 所研發的 SECOLO 智能安全防護系統。此系統結合精密鎖具技術與 M2M 通訊，經嚴格測試，提供業界最高等級的實體安全防護，電池壽命可達10年以上，鎖具機構壽命更長達20年。</p>
-                    
-                    <h5 style="margin-top: 30px; color: var(--primary-color);">系統架構圖示說明：</h5>
-                    <div class="icon-grid">
-                        <div class="icon-item">
-                            <i class="fas fa-key"></i>
-                            <span>Smart Lock 智能鎖</span>
-                        </div>
-                        <div class="icon-item">
-                            <i class="fas fa-laptop-code"></i>
-                            <span>管理中心軟體</span>
-                        </div>
-                        <div class="icon-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>GPS Tracker 定位</span>
-                        </div>
-                        <div class="icon-item">
-                            <i class="fas fa-id-card"></i>
-                            <span>RFID 管控卡</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="service-details">
-                    <h4><i class="fas fa-microchip"></i> 核心技術特點</h4>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> <strong>雙重管控：</strong> RFID 感應卡＋PIN 密碼雙重驗證，開箱需同時具備卡片與專屬密碼。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>SECOLO 智能鎖技術：</strong> 全球唯一電池驅動鎖具，可在600N壓力下可靠解鎖。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>完整稽核紀錄：</strong> 可儲存最多1,000筆開關箱事件紀錄，系統導出資料不可竄改。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>RFID 管控卡：</strong> 符合 ISO 15693/14443 標準，市面上無法複製，杜絕偽卡風險。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>AES-128 加密通訊：</strong> 所有資料傳輸皆經加密，確保資訊安全。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>永續設計：</strong> 低能耗、長壽命，符合環保永續理念。</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="service4" class="service-section">
-        <div class="container">
-            <div class="service-header">
-                <div class="service-num">04</div>
-                <div class="service-title">
-                    <h2>收發室管理服務</h2>
-                </div>
-            </div>
-            <div class="service-content">
-                <div class="service-desc">
-                    <div class="service-img">
-                        <img src="https://binggoclaw-hub.github.io/transnational-taiwan/09_%E6%94%B6%E7%99%BC%E5%AE%A4%E4%BD%9C%E6%A5%AD%E5%AF%A6%E6%99%AF_%E5%88%86%E6%8F%80.png" alt="收發室管理">
-                    </div>
-                    <p>我們為大型企業提供專業的收發室委外管理方案，協助企業將非核心業務專業化。</p>
-                    
-                    <h5 style="margin-top: 30px; color: var(--primary-color);">服務模式比較：</h5>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>項目</th>
-                                <th>On-Site 駐點服務</th>
-                                <th>Off-Site 集中處理</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>場地</td>
-                                <td>客戶提供</td>
-                                <td>德安作業中心</td>
-                            </tr>
-                            <tr>
-                                <td>人員</td>
-                                <td>德安派駐</td>
-                                <td>德安專責團隊</td>
-                            </tr>
-                            <tr>
-                                <td>適合</td>
-                                <td>大型企業</td>
-                                <td>中小型企業</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <div class="advantage-box">
-                        <h5><i class="fas fa-print"></i> 郵資機打印</h5>
-                        <ul>
-                            <li>掛號信、平信郵資打印</li>
-                            <li>雙人校對數量與內容，確保正確性</li>
-                            <li>替客戶端進行郵資成本核算與控制</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="service-details">
-                    <h4><i class="fas fa-tasks"></i> 專業服務範疇</h4>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> <strong>進出件管理：</strong> 統一處理各類快遞與郵件的收發登記與分類。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>內部傳遞：</strong> 定時進行辦公室樓層間的文件派送。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>收發室顧問：</strong> 提供流程優化建議與行政效率提升方案。</li>
-                        <li><i class="fas fa-check-circle"></i> <strong>數位化報表：</strong> 提供即時簽收報表與成本中心核算功能。</li>
-                    </ul>
-                    
-                    <div class="icon-grid">
-                        <div class="icon-item">
-                            <i class="fas fa-file-invoice"></i>
-                            <span>成本核算</span>
-                        </div>
-                        <div class="icon-item">
-                            <i class="fas fa-user-friends"></i>
-                            <span>專業派駐</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4 class="logo"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663752346972/UtMhcZkYSXunXleZ.jpg" alt="Transnational Group" style="height:42px;"></h4>
-                    <p>新加坡商德安中華有限公司台灣分公司，專業金融物流服務領導者，深耕台灣四十載。</p>
-                </div>
-                <div class="footer-col">
-                    <h4>核心服務</h4>
-                    <ul class="footer-links">
-                        <li><a href="services.html#service1">銀行文件遞送</a></li>
-                        <li><a href="services.html#service2">GDM 快遞服務</a></li>
-                        <li><a href="services.html#service3">智能安全箱</a></li>
-                        <li><a href="services.html#service4">收發室管理</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>快速連結</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">首頁</a></li>
-                        <li><a href="about.html">關於我們</a></li>
-                        <li><a href="contact.html">服務據點</a></li>
-                        <li><a href="portal.html">線上服務</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>聯絡我們</h4>
-                    <p>台北總部：台北市中正區青島東路7號3樓</p>
-                    <p>電話：(02) 2351-0808</p>
-                    <p>Email: bing.chuang@transnational-grp.com</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                &copy; 2026 新加坡商德安中華有限公司台灣分公司 Transnational Taiwan. All Rights Reserved.
-            </div>
-        </div>
-    </footer>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img class="footer-logo-img" src="螢幕擷取畫面_2024-03-04_090807.png" alt="Transnational Group">
+      <p>新加坡商德安中華有限公司台灣分公司，深耕金融安全物流領域超過四十年，是台灣金融業最值得信賴的合作夥伴。</p>
+    </div>
+    <div class="footer-col">
+      <h4>核心服務</h4>
+      <ul>
+        <li><a href="#bank-courier">銀行有價證券文件遞送</a></li>
+        <li><a href="#gdm">非固定快遞服務（GDM）</a></li>
+        <li><a href="#fmtec">FMTec 智能安全箱</a></li>
+        <li><a href="#mailroom">收發室管理服務</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>快速連結</h4>
+      <ul>
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="global.html">全球據點</a></li>
+        <li><a href="products.html">產品方案</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 新加坡商德安中華有限公司 台灣分公司 All Rights Reserved．transnational.com.tw</div>
+</footer>
 
 </body>
 </html>
