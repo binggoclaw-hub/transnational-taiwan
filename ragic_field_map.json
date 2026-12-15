@@ -1,0 +1,22 @@
+{
+  "sheetUrl": "https://ap9.ragic.com/TLSTW/-/10",
+  "fields": {
+    "serialNumber": "1000963",
+    "services": "1000964",
+    "cancelFlag": "1000965",
+    "pickupDate": "1000967",
+    "callTime": "1000968",
+    "callerUnit": "1000969",
+    "extension": "1000970",
+    "callContent": "1000971",
+    "recipient": "1000972",
+    "sender": "1000973",
+    "deliveryCompletedFlag": "1000975",
+    "billingDept": "1000978",
+    "tasksNotes": "1000981",
+    "bankCode": "1000982",
+    "bankName": "1000983",
+    "totalItems": "1000984",
+    "reviewFlag": "1000986"
+  }
+}

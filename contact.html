@@ -1,235 +1,165 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聯絡我們 | Transnational Taiwan 德安台灣</title>
-    <style>
-        :root {
-            --primary-color: #0b1622;
-            --secondary-color: #c9971c;
-            --secondary-light: #e6b94a;
-            --bg-light: #f7f8fa;
-            --text-main: #33424f;
-            --text-light: #64748b;
-            --border-hair: #e5e9ee;
-            --white: #ffffff;
-            --transition: all 0.3s ease;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聯絡我們 | 德安台灣</title>
+<style>
+:root {
+  --primary-color: #0b1622;
+  --secondary-color: #c9971c;
+  --secondary-light: #e6b94a;
+  --bg-light: #f7f8fa;
+  --text-main: #33424f;
+  --text-light: #64748b;
+  --border-hair: #e5e9ee;
+}
+* { box-sizing: border-box; }
+body { font-family: 'Helvetica Neue', Helvetica, Arial, '微軟正黑體', sans-serif; margin:0; padding:0; color: var(--text-main); line-height:1.8; background:#fff; display: flex; flex-direction: column; min-height: 100vh; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Helvetica Neue', Helvetica, Arial, '微軟正黑體', sans-serif; color: var(--text-main); line-height: 1.6; background-color: var(--white); }
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
-        ul { list-style: none; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+/* 統一白底導覽列 */
+header { background: rgba(255,255,255,0.97); padding:15px 8%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-hair); position:sticky; top:0; z-index:1000; backdrop-filter: blur(6px); }
+.logo { display:flex; align-items:center; text-decoration:none; }
+.header-logo-img { height: 75px; width: auto; display: block; }
+nav { display:flex; align-items:center; }
+nav a { margin:0 16px; text-decoration:none; color: var(--text-main); font-weight:600; font-size:14px; letter-spacing:0.5px; transition:color .25s; }
+nav a:hover, nav a.active { color: var(--secondary-color); }
+.btn-login { background: var(--primary-color); color:#fff !important; padding:10px 24px; border-radius:30px; margin-left:8px !important; font-size:13px !important; }
+.btn-login:hover { background: var(--secondary-color) !important; }
 
-        header { background-color: var(--primary-color); color: var(--white); padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
-        header .container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; }
-        .logo img { height: 42px; }
+.page-banner { background: var(--primary-color); padding:70px 8% 50px; text-align:center; }
+.page-banner .eyebrow { color: var(--secondary-light); font-size:13px; font-weight:700; letter-spacing:4px; text-transform:uppercase; margin-bottom:14px; }
+.page-banner h1 { color:#fff; font-size:34px; margin:0; font-weight:700; }
 
-        nav ul { display: flex; align-items: center; }
-        nav ul li { margin-left: 30px; }
-        nav ul li a:hover { color: var(--secondary-color); }
-        .btn-online { background-color: var(--secondary-color); color: var(--white); padding: 8px 20px; border-radius: 4px; font-weight: 500; }
+section { padding:80px 8%; flex: 1; }
+.contact-wrapper { display:flex; gap:50px; flex-wrap:wrap; }
+.contact-info-block { flex:1; min-width:300px; }
+.contact-form-block { flex:1; min-width:300px; background:#fff; padding:35px; border-radius:4px; box-shadow:0 20px 40px rgba(11,22,34,.08); border-top:3px solid var(--secondary-color); }
+.contact-info-block h3 { color: var(--primary-color); font-size:21px; margin-top:0; margin-bottom:18px; }
+.contact-info-block p { color: var(--text-light); font-size:15px; margin:8px 0; }
+.contact-info-block strong { color: var(--primary-color); }
 
-        .banner {
-            background: linear-gradient(rgba(11, 22, 34, 0.7), rgba(11, 22, 34, 0.7)), url('https://binggoclaw-hub.github.io/transnational-taiwan/Taiwan.png');
-            background-size: cover;
-            background-position: center;
-            height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-        }
-        .banner h1 { font-size: 36px; }
+.branch-table { width:100%; border-collapse:collapse; margin-top:22px; font-size:14.5px; }
+.branch-table th, .branch-table td { padding:12px; text-align:left; border-bottom:1px solid var(--border-hair); }
+.branch-table th { background-color: var(--bg-light); color: var(--primary-color); font-weight:700; font-size:13px; letter-spacing:.5px; }
+.branch-table tr:hover { background-color:#fbf6ea; }
 
-        .contact-content { padding: 80px 0; }
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+.form-group { margin-bottom:18px; }
+.form-control { width:100%; padding:12px 15px; border:1px solid #cbd5e1; border-radius:4px; font-size:15px; box-sizing:border-box; font-family:inherit; transition:border-color .3s; }
+.form-control:focus { outline:none; border-color: var(--secondary-color); }
+textarea.form-control { resize:vertical; min-height:120px; }
+.btn-submit { background: var(--primary-color); color:#fff; border:none; padding:14px 25px; font-size:15px; font-weight:700; letter-spacing:.5px; border-radius:4px; cursor:pointer; width:100%; transition:background .3s; }
+.btn-submit:hover { background: var(--secondary-color); }
+.map-container { margin-top:28px; border-radius:4px; overflow:hidden; }
 
-        .section-title { margin-bottom: 40px; }
-        .section-title h2 { font-size: 32px; color: var(--primary-color); }
+/* 統一企業頁尾 */
+footer { background: var(--primary-color); color:#94a3b8; padding: 60px 8% 20px; margin-top: auto; }
+.footer-top { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom: 40px; }
+.footer-brand p { font-size:14px; color:#94a3b8; margin-top:16px; max-width:320px; }
+.footer-logo-img { width: 100%; max-width: 320px; height: auto; display: block; }
+.footer-col h4 { color:#fff; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin:0 0 18px; font-weight:700; }
+.footer-col ul { list-style:none; margin:0; padding:0; }
+.footer-col li { margin-bottom:10px; }
+.footer-col a { color:#94a3b8; text-decoration:none; font-size:14px; }
+.footer-col a:hover { color: var(--secondary-color); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding:20px 0 0; text-align:center; font-size:13px; color:#64748b; }
 
-        .location-cards { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        .location-card { background: var(--bg-light); padding: 25px; border-radius: 8px; border-left: 4px solid var(--secondary-color); }
-        .location-card h3 { font-size: 18px; margin-bottom: 10px; color: var(--primary-color); }
-        .location-card p { font-size: 14px; margin-bottom: 5px; display: flex; align-items: center; gap: 10px; }
-        .location-card i { color: var(--secondary-color); width: 16px; }
-
-        /* Map Section */
-        .map-section { background:#0a1628; padding:80px 20px; position:relative; border-radius: 12px; margin-top: 20px; }
-        .map-section h3 { text-align:center; color:#fff; font-size:32px; margin-bottom:40px; font-weight:bold; }
-        .map-wrapper { position:relative; max-width:1000px; margin:0 auto; }
-        .map-wrapper img { width:100%; border-radius:12px; opacity: 0.9; }
-        
-        .map-marker { position:absolute; color:#c9971c; font-weight:bold; font-size:13px; text-shadow:0 0 10px rgba(0,0,0,0.8); white-space: nowrap; pointer-events: none; }
-        .marker-taipei { top:5%; right:12%; }
-        .marker-taoyuan { top:14%; right:20%; }
-        .marker-hsinchu { top:22%; right:26%; }
-        .marker-taichung { top:35%; right:30%; }
-        .marker-tainan { top:55%; left:18%; }
-        .marker-kaohsiung { top:65%; left:10%; }
-
-        .map-footer { text-align:center; color:#c9971c; font-weight:bold; font-size:18px; margin-top:30px; }
-
-        footer { background-color: var(--primary-color); color: var(--white); padding: 80px 0 20px; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px; }
-        .footer-col h4 { font-size: 18px; margin-bottom: 25px; color: var(--secondary-color); }
-        .footer-col p { color: rgba(255,255,255,0.7); font-size: 14px; }
-        .footer-links a { color: rgba(255,255,255,0.7); font-size: 14px; }
-        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: rgba(255,255,255,0.5); }
-
-        @media (max-width: 992px) {
-            .contact-grid { grid-template-columns: 1fr; }
-        }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+@media (max-width:900px) {
+  .contact-wrapper { flex-direction:column; }
+  .footer-top { grid-template-columns:1fr; }
+  nav a:not(.btn-login) { display:none; }
+}
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <a href="index.html" class="logo"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663752346972/UtMhcZkYSXunXleZ.jpg" alt="Transnational Group" style="height:42px;"></a>
-            <nav>
-                <ul>
-                    <li><a href="index.html">首頁</a></li>
-                    <li><a href="about.html">關於我們</a></li>
-                    <li><a href="services.html">服務項目</a></li>
-                    <li><a href="global.html">全球據點</a></li>
-                    <li><a href="products.html">產品方案</a></li>
-                    <li><a href="contact.html">聯絡我們</a></li>
-                    <li><a href="portal.html" class="btn-online">線上服務</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<header>
+  <a class="logo" href="index.html">
+    <img class="header-logo-img" src="螢幕擷取畫面_2024-03-04_090807.png" alt="Transnational Group">
+  </a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於我們</a>
+    <a href="services.html">服務項目</a>
+    <a href="global.html">全球據點</a>
+    <a href="products.html">產品方案</a>
+    <a href="contact.html" class="active">聯絡我們</a>
+    <a href="portal.html" class="btn-login">線上服務</a>
+  </nav>
+</header>
 
-    <section class="banner">
-        <div class="container">
-            <h1>聯絡我們 <br><small style="font-size: 0.5em;">Contact Us</small></h1>
-        </div>
-    </section>
+<div class="page-banner">
+  <p class="eyebrow">Get In Touch</p>
+  <h1>聯絡我們</h1>
+</div>
 
-    <div class="container">
-        <div class="contact-content">
-            <div class="contact-grid">
-                <div>
-                    <div class="section-title">
-                        <h2>服務據點資訊</h2>
-                        <p style="color: var(--text-light);">Service Locations</p>
-                    </div>
-                    
-                    <div class="location-cards">
-                        <div class="location-card">
-                            <h3>台北總公司<br><small>(Taipei Head Office)</small></h3>
-                            <p><i class="fas fa-map-marker-alt"></i> 100008 台北市中正區青島東路7號3樓</p>
-                            <p><i class="fas fa-phone"></i> (02) 2351-0808</p>
-                            <p><i class="fas fa-user"></i> 聯絡人：莊主任</p>
-                        </div>
-                        <div class="location-card">
-                            <h3>台北作業中心<br><small>(Taipei Operation Center)</small></h3>
-                            <p><i class="fas fa-map-marker-alt"></i> 台北市中正區林森南路4-1號1樓</p>
-                            <p><i class="fas fa-phone"></i> (02) 2391-4635</p>
-                            <p><i class="fas fa-user"></i> 聯絡人：余主任</p>
-                        </div>
-                        <div class="location-card">
-                            <h3>桃園分公司<br><small>(Taoyuan Branch)</small></h3>
-                            <p><i class="fas fa-map-marker-alt"></i> 桃園市桃園區成功路二段157號7樓</p>
-                            <p><i class="fas fa-phone"></i> (03) 339-8171</p>
-                            <p><i class="fas fa-user"></i> 聯絡人：莊督導／喻主任</p>
-                        </div>
-                        <div class="location-card">
-                            <h3>新竹分公司<br><small>(Hsinchu Branch)</small></h3>
-                            <p><i class="fas fa-map-marker-alt"></i> 新竹市北區北大路307號11樓之1</p>
-                            <p><i class="fas fa-phone"></i> (03) 528-0601</p>
-                            <p><i class="fas fa-user"></i> 聯絡人：林組長／喻主任</p>
-                        </div>
-                        <div class="location-card">
-                            <h3>台中分公司<br><small>(Taichung Branch)</small></h3>
-                            <p><i class="fas fa-map-marker-alt"></i> 台中市西區台灣大道二段2號16樓之2</p>
-                            <p><i class="fas fa-phone"></i> (04) 2225-6411</p>
-                            <p><i class="fas fa-user"></i> 聯絡人：洪主任</p>
-                        </div>
-                        <div class="location-card">
-                            <h3>台南分公司<br><small>(Tainan Branch)</small></h3>
-                            <p><i class="fas fa-map-marker-alt"></i> 台南市東區林森路二段192巷96號1樓</p>
-                            <p><i class="fas fa-phone"></i> (06) 238-5777</p>
-                            <p><i class="fas fa-user"></i> 聯絡人：黃督導</p>
-                        </div>
-                        <div class="location-card">
-                            <h3>高雄分公司<br><small>(Kaohsiung Branch)</small></h3>
-                            <p><i class="fas fa-map-marker-alt"></i> 高雄市新興區中正三路2號12樓之1</p>
-                            <p><i class="fas fa-phone"></i> (07) 229-3868</p>
-                            <p><i class="fas fa-user"></i> 聯絡人：生主任</p>
-                        </div>
-                    </div>
-                </div>
+<section>
+  <div class="contact-wrapper">
+    <div class="contact-info-block">
+      <h3>德安台灣 營運總部</h3>
+      <p><strong>地址：</strong>台北市中正區青島東路7號3樓</p>
+      <p><strong>總公司專線：</strong>(02) 2351-0808</p>
+      <p><strong>客服信箱：</strong>bing.chuang@transnational-grp.com</p>
 
-                <div>
-                    <div class="map-section">
-                      <h3>全台服務網域</h3>
-                      <div class="map-wrapper">
-                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663752346972/qQgKGsaNBeLACeeP.jpg" alt="全台服務網域">
-                        <!-- 各分公司標記 - 金色標記點 + 名稱 -->
-                        <div class="map-marker marker-taipei">⬤ 台北總公司</div>
-                        <div class="map-marker marker-taoyuan">⬤ 桃園分公司</div>
-                        <div class="map-marker marker-hsinchu">⬤ 新竹分公司</div>
-                        <div class="map-marker marker-taichung">⬤ 台中分公司</div>
-                        <div class="map-marker marker-tainan">⬤ 台南分公司</div>
-                        <div class="map-marker marker-kaohsiung">⬤ 高雄分公司</div>
-                      </div>
-                      <p class="map-footer">六大據點 ・ 250+ 條配送路線 ・ 四通八達的安全物流網域</p>
-                    </div>
-
-                    <div style="margin-top: 40px; background: var(--bg-light); padding: 40px; border-radius: 8px;">
-                        <h3 style="margin-bottom: 20px;">聯絡總部</h3>
-                        <p style="margin-bottom: 15px;">如果您有任何業務合作需求或服務建議，歡迎隨時與我們聯絡。</p>
-                        <p><strong>Email:</strong> bing.chuang@transnational-grp.com</p>
-                        <p><strong>服務時間:</strong> 週一至週五 09:00 - 18:00</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <h3 style="margin-top:40px; font-size:18px;">全台營運據點聯絡表</h3>
+      <table class="branch-table">
+        <thead><tr><th>據點</th><th>聯絡電話</th><th>聯絡窗口</th></tr></thead>
+        <tbody>
+          <tr><td>台北總公司</td><td>(02) 2351-0808</td><td>莊主任</td></tr>
+          <tr><td>台北作業中心</td><td>(02) 2391-4635</td><td>余主任</td></tr>
+          <tr><td>桃園分公司</td><td>(03) 339-8171</td><td>莊督導／喻主任</td></tr>
+          <tr><td>新竹分公司</td><td>(03) 528-0601</td><td>林組長／喻主任</td></tr>
+          <tr><td>台中分公司</td><td>(04) 2225-6411</td><td>洪主任</td></tr>
+          <tr><td>台南分公司</td><td>(06) 238-5777</td><td>黃督導</td></tr>
+          <tr><td>高雄分公司</td><td>(07) 229-3868</td><td>生主任</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4 class="logo"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663752346972/UtMhcZkYSXunXleZ.jpg" alt="Transnational Group" style="height:42px;"></h4>
-                    <p>新加坡商德安中華有限公司台灣分公司，專業金融物流服務領導者，深耕台灣四十載。</p>
-                </div>
-                <div class="footer-col">
-                    <h4>核心服務</h4>
-                    <ul class="footer-links">
-                        <li><a href="services.html#service1">銀行文件遞送</a></li>
-                        <li><a href="services.html#service2">GDM 快遞服務</a></li>
-                        <li><a href="services.html#service3">智能安全箱</a></li>
-                        <li><a href="services.html#service4">收發室管理</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>快速連結</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">首頁</a></li>
-                        <li><a href="about.html">關於我們</a></li>
-                        <li><a href="contact.html">服務據點</a></li>
-                        <li><a href="portal.html">線上服務</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>聯絡我們</h4>
-                    <p>台北總部：台北市中正區青島東路7號3樓</p>
-                    <p>電話：(02) 2351-0808</p>
-                    <p>Email: bing.chuang@transnational-grp.com</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                &copy; 2026 新加坡商德安中華有限公司台灣分公司 Transnational Taiwan. All Rights Reserved.
-            </div>
-        </div>
-    </footer>
+    <div class="contact-form-block">
+      <h3 style="margin-top:0; color: var(--primary-color);">線上業務諮詢</h3>
+      <form action="#" method="POST">
+        <div class="form-group"><input type="text" class="form-control" placeholder="您的姓名 / 公司名稱" required></div>
+        <div class="form-group"><input type="email" class="form-control" placeholder="聯絡 Email" required></div>
+        <div class="form-group"><input type="text" class="form-control" placeholder="諮詢主旨（如：收發室管理服務詢問）" required></div>
+        <div class="form-group"><textarea class="form-control" placeholder="請簡述您的需求或留言訊息..." required></textarea></div>
+        <button type="submit" class="btn-submit">送出留言</button>
+      </form>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.733575916499!2d121.5201449!3d25.0430635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a97157833f41%3A0xb35a3962d3a33994!2zMTAw5Y-w5YyX5biC5Lit5q2j5Y2A6Z2S5bO25p2x6LevN-iZnw!5e0!3m2!1szh-TW!2stw!4v1700000000000!5m2!1szh-TW!2stw" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img class="footer-logo-img" src="螢幕擷取畫面_2024-03-04_090807.png" alt="Transnational Group">
+      <p>新加坡商德安中華有限公司台灣分公司，深耕金融安全物流領域超過四十年，是台灣金融業最值得信賴的合作夥伴。</p>
+    </div>
+    <div class="footer-col">
+      <h4>核心服務</h4>
+      <ul>
+        <li><a href="services.html#bank-courier">銀行有價證券文件遞送</a></li>
+        <li><a href="services.html#gdm">非固定快遞服務（GDM）</a></li>
+        <li><a href="services.html#fmtec">FMTec 智能安全箱</a></li>
+        <li><a href="services.html#mailroom">收發室管理服務</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>快速連結</h4>
+      <ul>
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="global.html">全球據點</a></li>
+        <li><a href="products.html">產品方案</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 新加坡商德安中華有限公司 台灣分公司 All Rights Reserved．transnational.com.tw</div>
+</footer>
 
 </body>
 </html>
