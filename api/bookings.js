@@ -217,6 +217,11 @@ return { ok: false, message: "無法連線通知服務"};
 
 module.exports = async (req, res) => {
 res.setHeader("Cache-Control", "no-store");
+// 安全開關：未經賓果授權開放前，BOOKING_ENABLED 未設為 "true" 時一律不收單，
+// 避免 preview 網址外流時有人亂按送出假單。測試時只在 Preview 環境開啟。
+if ((process.env.BOOKING_ENABLED || "").trim() !== "true") {
+return res.status(503).json({ ok: false, error: "線上叫件尚未開放。" });
+}
 if (req.method!== "POST") {
 return res.status(405).json({ ok: false, error: "只接受 POST 送單。"});
 }
