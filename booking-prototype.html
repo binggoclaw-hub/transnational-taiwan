@@ -924,17 +924,17 @@
         const readyRagic = status.ragicApiKeyConfigured && status.ragicFieldMapConfigured;
         const readyLine = status.lineTokenConfigured && status.lineGroupIdConfigured;
         if (readyRagic && readyLine) {
-          notice.innerHTML = "<strong>本機實測連線中：</strong>送出後將實際寫入 Ragic 測試表單，並同步推播到 LINE 測試群組。";
+          notice.innerHTML = "<strong>連線中：</strong>送出後將實際寫入 Ragic 叫件表單，並同步通知 LINE 群組。";
         } else {
           const pending = [];
           if (!status.ragicApiKeyConfigured) pending.push("Ragic API Key");
           if (!status.ragicFieldMapConfigured) pending.push("Ragic 欄位對應檔");
-          if (!status.lineTokenConfigured) pending.push("LINE Token");
-          if (!status.lineGroupIdConfigured) pending.push("LINE 群組 ID");
-          notice.innerHTML = `<strong>本機測試伺服器已連線，尚缺設定：</strong>${pending.join("、")}。`;
+          if (!status.lineTokenConfigured) pending.push("LINE 通知密鑰");
+          if (!status.lineGroupIdConfigured) pending.push("LINE 群組通知");
+          notice.innerHTML = `<strong>伺服器已連線，尚缺設定：</strong>${pending.join("、")}。`;
         }
       } catch (err) {
-        notice.innerHTML = "<strong>本機測試模式：</strong>無法連上測試 API（請確認已執行 <code>啟動本機測試.bat</code>）。";
+        notice.innerHTML = "<strong>尚未連線：</strong>無法連上送單 API。本機測試請確認已執行 <code>啟動本機測試.bat</code>；雲端版請確認環境變數已設定。";
       }
     }
 
@@ -1019,7 +1019,8 @@
           itemCount: Number(card.querySelector('[data-field="itemCount"]').value) || 1,
           notes: card.querySelector('[data-field="notes"]').value.trim()
         })),
-        orderNotes: document.getElementById("orderNotes").value.trim()
+        orderNotes: document.getElementById("orderNotes").value.trim(),
+        idempotencyKey: window.__bookingIdempotencyKey || (window.__bookingIdempotencyKey = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()))
       };
 
       if (!isServerMode) {
@@ -1050,7 +1051,7 @@
         document.getElementById("demoBookingNumber").textContent = result.bookingNumber || `RG-${result.ragic?.ragicId ?? ""}`;
         const ragicStatusText = `Ragic 寫入成功（紀錄 ID：${result.ragic?.ragicId ?? "已建立"}）`;
         const lineStatusText = result.line?.ok
-          ? "LINE 測試群組通知已發送"
+          ? "LINE 群組通知已發送"
           : `LINE 通知未送出（${result.line?.message || "請檢查設定"}）`;
         document.getElementById("syncStatusDetail").textContent = `${ragicStatusText} ｜ ${lineStatusText}`;
         const previewBox = document.getElementById("linePreviewBox");
@@ -1060,13 +1061,14 @@
         } else {
           previewBox.hidden = true;
         }
-        document.getElementById("successFooterNote").textContent = "這是本機測試伺服器送出的真實測試紀錄，可直接到 Ragic 與 LINE 測試群組查看。";
+        document.getElementById("successFooterNote").textContent = "叫件紀錄已建立，可到 Ragic 與 LINE 群組查看。（本機測試與雲端版共用同一個 /api/bookings 入口）";
         document.getElementById("bookingForm").hidden = true;
         document.getElementById("successPanel").hidden = false;
         document.getElementById("bookingError").textContent = "";
         document.getElementById("destinationError").textContent = "";
+        window.__bookingIdempotencyKey = null;
       } catch (err) {
-        document.getElementById("bookingError").textContent = "無法連線至本機測試伺服器，請確認「啟動本機測試.bat」視窗仍在執行中。";
+        document.getElementById("bookingError").textContent = "無法連線至送單伺服器，請稍後再試。本機測試請確認「啟動本機測試.bat」視窗仍在執行中。";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "送出叫件測試";
