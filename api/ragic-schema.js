@@ -39,17 +39,17 @@ module.exports = async (req, res) => {
     const tabs = root.TLSTW.children;
     const onlyTab = String((req.query && req.query.tab) || "");
     const onlySheet = String((req.query && req.query.sheet) || "");
-    const result = [];
+    const jobs = [];
     for (const [path, tab] of Object.entries(tabs)) {
       if (onlyTab && path !== onlyTab) continue;
       for (const [idx, ch] of Object.entries(tab.children || {})) {
         if (ch.type !== "sheet") continue;
         const sheetPath = (path.startsWith("/") ? path : "/" + path) + "/" + idx;
         if (onlySheet && sheetPath !== onlySheet) continue;
-        const c = await countSheet(sheetPath);
-        result.push({ tab: tab.name, sheet: ch.name, path: sheetPath, ...c });
+        jobs.push(countSheet(sheetPath).then(c => ({ tab: tab.name, sheet: ch.name, path: sheetPath, ...c })));
       }
     }
+    const result = await Promise.all(jobs);
     return res.status(200).json({ ok: true, result });
   } catch (e) {
     return res.status(502).json({ ok: false, error: String(e && e.message || e) });
