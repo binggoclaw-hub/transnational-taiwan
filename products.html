@@ -227,5 +227,31 @@ footer { background: var(--primary-color); color:#94a3b8; }
   <div class="footer-bottom">© 2026 新加坡商德安中華有限公司 台灣分公司 All Rights Reserved．transnational.com.tw</div>
 </footer>
 
+<!-- 手機版漢堡選單（2026-12-22 補） -->
+<style>
+.menu-toggle{display:none}
+@media (max-width:900px){
+  .menu-toggle{display:block;background:none;border:1px solid #cbd5e1;border-radius:8px;font-size:20px;line-height:1;padding:8px 12px;cursor:pointer;color:inherit}
+  header{flex-wrap:wrap}
+  header nav{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:10px 0}
+  header nav.open{display:flex}
+  header nav.open a{display:block;margin:8px 0}
+}
+</style>
+<script>
+(function(){
+  var nav=document.querySelector('header nav');
+  if(!nav||document.querySelector('.menu-toggle'))return;
+  var btn=document.createElement('button');
+  btn.className='menu-toggle';btn.type='button';btn.textContent='\u2630';
+  btn.setAttribute('aria-label','開啟選單');btn.setAttribute('aria-expanded','false');
+  nav.parentNode.insertBefore(btn,nav);
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=open?'\u2715':'\u2630';
+  });
+})();
+</script>
 </body>
 </html>
