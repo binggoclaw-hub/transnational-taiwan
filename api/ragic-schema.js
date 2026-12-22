@@ -28,7 +28,9 @@ module.exports = async (req, res) => {
     const root = await rootRes.json();
     const tabs = root.TLSTW.children;
     const result = [];
+    const onlyTab = String((req.query && req.query.tab) || "");
     for (const [path, tab] of Object.entries(tabs)) {
+      if (onlyTab && path !== onlyTab) continue;
       for (const [idx, ch] of Object.entries(tab.children || {})) {
         if (ch.type !== "sheet") continue;
         const sheetPath = (path.startsWith("/") ? path : "/" + path) + "/" + idx;
