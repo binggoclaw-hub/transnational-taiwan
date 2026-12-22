@@ -9,24 +9,29 @@ module.exports = async (req, res) => {
   if (!apiKey) return res.status(503).json({ ok: false, error: "no ragic key" });
   const base = "https://ap9.ragic.com/TLSTW";
   const headers = { Authorization: "Basic " + apiKey };
-  async function pageCount(path, offset) {
-    const r = await fetch(`${base}${path}?api&v=3&limit=1000&offset=${offset}&subtables=false&listing=true`, { headers });
+  async function existsAt(path, offset) {
+    const r = await fetch(`${base}${path}?api&v=3&limit=1&offset=${offset}&subtables=false&listing=true`, { headers });
     const data = await r.json().catch(() => null);
-    if (!data || typeof data !== "object" || data.status === "ERROR") return -1;
-    return Object.keys(data).length;
+    if (!data || typeof data !== "object" || data.status === "ERROR") return null;
+    return Object.keys(data).length > 0;
   }
   async function countSheet(path) {
-    let total = 0, baseOffset = 0;
+    // 二分搜尋總筆數：每次只抓 1 筆，快速且不回內容
+    let lo = 0, hi = 1;
     while (true) {
-      const offsets = Array.from({length: 10}, (_, i) => baseOffset + i * 1000);
-      const counts = await Promise.all(offsets.map(o => pageCount(path, o)));
-      if (counts.some(c => c < 0)) return { error: "fetch failed", count: total };
-      total += counts.reduce((a, b) => a + b, 0);
-      if (counts.some(c => c < 1000)) break;
-      baseOffset += 10000;
-      if (baseOffset > 300000) break;
+      const e = await existsAt(path, hi - 1);
+      if (e === null) return { error: "fetch failed", count: 0 };
+      if (!e) break;
+      lo = hi; hi *= 2;
+      if (hi > 2000000) break;
     }
-    return { count: total };
+    while (lo + 1 < hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      const e = await existsAt(path, mid);
+      if (e === null) return { error: "fetch failed", count: lo };
+      if (e) lo = mid + 1; else hi = mid;
+    }
+    return { count: lo };
   }
   try {
     const rootRes = await fetch(base + "?api&v=3", { headers });
