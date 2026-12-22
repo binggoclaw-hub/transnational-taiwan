@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
   const headers = { Authorization: "Basic " + apiKey };
   const sheet = String((req.query && req.query.sheet) || "");
   try {
-    const url = sheet ? base + sheet + "?api&v=3&limit=3&subtables=false" : base + "?api&v=3";
+    const url = sheet ? base + sheet + "?api&v=3&limit=200&subtables=false" : base + "?api&v=3";
     const r = await fetch(url, { headers });
     const text = await r.text();
     let data; try { data = JSON.parse(text); } catch { data = { raw: text.slice(0, 3000) }; }
@@ -23,7 +23,11 @@ module.exports = async (req, res) => {
       for (const rec of records) for (const [k,v] of Object.entries(rec)) {
         if (!(k in fields)) fields[k] = Array.isArray(v) ? "array" : typeof v;
       }
-      return res.status(200).json({ ok: true, status: r.status, recordSampleCount: records.length, fields });
+      const distinct = {};
+      for (const k of ["快遞類型 Express Type","地區 Area","取消 Cancel","遞送完成 ? (Delivery completed)","覆核"]) {
+        distinct[k] = [...new Set(records.map(r=>String(r[k]??"")).filter(Boolean))].slice(0,30);
+      }
+      return res.status(200).json({ ok: true, status: r.status, recordSampleCount: records.length, fields, distinct });
     }
     return res.status(200).json({ ok: true, status: r.status, data });
   } catch (e) {
