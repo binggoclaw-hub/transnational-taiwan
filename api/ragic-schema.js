@@ -1,4 +1,4 @@
-// 一次性唯讀查詢：統計各表單筆數與欄位名稱（不回紀錄內容）
+// 一次性唯讀查詢：統計各表單筆數（不回紀錄內容）
 // 保護：需帶 ?token= 且與環境變數 SCHEMA_TOKEN 相符；未設 SCHEMA_TOKEN 時一律關閉。
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -12,14 +12,14 @@ module.exports = async (req, res) => {
   async function countSheet(path) {
     let total = 0, offset = 0;
     while (true) {
-      const r = await fetch(`${base}${path}?api&v=3&limit=1000&offset=${offset}&subtables=false`, { headers });
+      const r = await fetch(`${base}${path}?api&v=3&limit=1000&offset=${offset}&subtables=false&listing=true`, { headers });
       const data = await r.json().catch(() => null);
       if (!data || typeof data !== "object" || data.status === "ERROR") return { error: (data && data.msg) || ("HTTP " + r.status), count: total };
       const n = Object.keys(data).length;
       total += n;
       if (n < 1000) break;
       offset += 1000;
-      if (offset > 100000) break;
+      if (offset > 200000) break;
     }
     return { count: total };
   }
@@ -27,8 +27,8 @@ module.exports = async (req, res) => {
     const rootRes = await fetch(base + "?api&v=3", { headers });
     const root = await rootRes.json();
     const tabs = root.TLSTW.children;
-    const result = [];
     const onlyTab = String((req.query && req.query.tab) || "");
+    const result = [];
     for (const [path, tab] of Object.entries(tabs)) {
       if (onlyTab && path !== onlyTab) continue;
       for (const [idx, ch] of Object.entries(tab.children || {})) {
