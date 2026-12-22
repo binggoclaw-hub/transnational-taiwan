@@ -81,6 +81,11 @@ return "每個送達地點的件數要是 1 以上的整數。";
 }
 }
 if (booking.services!= null &&!Array.isArray(booking.services)) return "服務選項格式不正確。";
+if (!["文件","票據","禮盒","其他"].includes(clean(booking.contentType,20))) return "請選擇內容物類型。";
+if (clean(booking.contentType,20)==="其他" && !clean(booking.contentOther,200)) return "內容物選「其他」時請說明內容。";
+if (clean(booking.deliveryDeadline,30) && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(clean(booking.deliveryDeadline,30))) return "希望送達時間格式不正確。";
+if (clean(booking.requesterEmail,200) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(booking.requesterEmail,200))) return "Email 格式不正確。";
+if (booking.agreeTerms !== true) return "請勾選同意託運條款。";
 return null;
 }
 
@@ -115,6 +120,9 @@ const callContent = [
 `取件地址：${clean(booking.pickupAddress)}`,
 `取件聯絡：${clean(booking.pickupContactName, 100)} (${clean(booking.pickupContactPhone, 50)})`,
 `預計取件：${pickupRaw.replace("T", " ")}`,
+`內容物：${clean(booking.contentType,20)}${clean(booking.contentOther,200) ? "（"+clean(booking.contentOther,200)+"）" : ""}`,
+...(clean(booking.deliveryDeadline,30) ? [`希望送達：${clean(booking.deliveryDeadline,30).replace("T"," ")}`] : []),
+...(clean(booking.requesterEmail,200) ? [`叫件人Email：${clean(booking.requesterEmail,200)}`] : []),
 "送達明細：",
 ...destLines,
 ].join("\n");
@@ -162,6 +170,8 @@ const lines = [
 `服務：${servicesText}`,
 `叫件人：${clean(booking.requesterName, 100)}`,
 `預計取件：${clean(booking.pickupDateTime, 30).replace("T", " ")}`,
+`內容物：${clean(booking.contentType,20)}${clean(booking.contentOther,200) ? "（"+clean(booking.contentOther,200)+"）" : ""}`,
+...(clean(booking.deliveryDeadline,30) ? [`⏰ 希望送達：${clean(booking.deliveryDeadline,30).replace("T"," ")}`] : []),
 `送達地點：${booking.destinations.length} 處，共 ${totalItems} 件`,
 "完整地址與聯絡電話請看 Ragic 叫件紀錄。",
 ];

@@ -560,9 +560,36 @@
               <label for="orderNotes">整張叫件單備註</label>
               <textarea id="orderNotes" placeholder="填寫適用於所有送達地點的補充說明"></textarea>
             </div>
+            <div class="field" style="margin-top: 14px;">
+              <label for="contentType">內容物類型 <span class="required">*</span></label>
+              <select id="contentType" required>
+                <option value="">請選擇</option>
+                <option value="文件">文件</option>
+                <option value="票據">票據／有價證券</option>
+                <option value="禮盒">禮盒／箱裝貨物</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+            <div class="field" id="contentOtherField" style="margin-top: 14px;" hidden>
+              <label for="contentOther">請說明內容物 <span class="required">*</span></label>
+              <input id="contentOther" placeholder="例如：磁帶、印章、樣品">
+            </div>
+            <div class="field" style="margin-top: 14px;">
+              <label for="deliveryDeadline">希望送達時間</label>
+              <input id="deliveryDeadline" type="datetime-local">
+              <span class="field-hint">最晚希望送達的日期與時間，會同步顯示在 LINE 群通知提醒專件人員。</span>
+            </div>
+            <div class="field" style="margin-top: 14px;">
+              <label for="requesterEmail">叫件人 Email（選填）</label>
+              <input id="requesterEmail" type="email" autocomplete="email" placeholder="用於寄送叫件／送達通知">
+            </div>
           </section>
         </div>
 
+        <label class="remember-box">
+          <input id="agreeTerms" type="checkbox" required>
+          <span><strong>我同意託運條款，並確認內容物不含禁運品</strong><br>不寄送現金、危險物品及其他依法不得託運之物品；申報內容與實際相符。</span>
+        </label>
         <label class="remember-box">
           <input id="rememberLocal" type="checkbox">
           <span><strong>在此瀏覽器記住示範掛帳與服務選項</strong><br>只保存假資料偏好，不保存姓名、電話或地址；僅此瀏覽器可用。</span>
@@ -1020,6 +1047,11 @@
           notes: card.querySelector('[data-field="notes"]').value.trim()
         })),
         orderNotes: document.getElementById("orderNotes").value.trim(),
+        contentType: document.getElementById("contentType").value,
+        contentOther: document.getElementById("contentOther").value.trim(),
+        deliveryDeadline: document.getElementById("deliveryDeadline").value,
+        requesterEmail: document.getElementById("requesterEmail").value.trim(),
+        agreeTerms: document.getElementById("agreeTerms").checked,
         idempotencyKey: window.__bookingIdempotencyKey || (window.__bookingIdempotencyKey = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()))
       };
 
@@ -1073,6 +1105,12 @@
         submitBtn.disabled = false;
         submitBtn.textContent = "送出叫件測試";
       }
+    });
+
+    document.getElementById("contentType").addEventListener("change", (e) => {
+      const isOther = e.target.value === "其他";
+      document.getElementById("contentOtherField").hidden = !isOther;
+      document.getElementById("contentOther").required = isOther;
     });
 
     document.getElementById("startOver").addEventListener("click", () => {
