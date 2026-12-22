@@ -1,8 +1,8 @@
 // 一次性唯讀查詢：統計各表單筆數（不回紀錄內容）
-// 保護：需帶 ?token= 且與環境變數 SCHEMA_TOKEN 相符；未設 SCHEMA_TOKEN 時一律關閉。
+// 保護：需帶 ?token= 且與環境變數 SCHEMA_TOKEN2 相符；未設 SCHEMA_TOKEN2 時一律關閉。
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  const expected = (process.env.SCHEMA_TOKEN || "").trim();
+  const expected = (process.env.SCHEMA_TOKEN2 || "").trim();
   const given = String((req.query && req.query.token) || "");
   if (!expected || given !== expected) return res.status(403).json({ ok: false, error: "forbidden" });
   const apiKey = (process.env.RAGIC_API_KEY || "").trim();
