@@ -9,17 +9,22 @@ module.exports = async (req, res) => {
   if (!apiKey) return res.status(503).json({ ok: false, error: "no ragic key" });
   const base = "https://ap9.ragic.com/TLSTW";
   const headers = { Authorization: "Basic " + apiKey };
+  async function pageCount(path, offset) {
+    const r = await fetch(`${base}${path}?api&v=3&limit=1000&offset=${offset}&subtables=false&listing=true`, { headers });
+    const data = await r.json().catch(() => null);
+    if (!data || typeof data !== "object" || data.status === "ERROR") return -1;
+    return Object.keys(data).length;
+  }
   async function countSheet(path) {
-    let total = 0, offset = 0;
+    let total = 0, baseOffset = 0;
     while (true) {
-      const r = await fetch(`${base}${path}?api&v=3&limit=1000&offset=${offset}&subtables=false&listing=true`, { headers });
-      const data = await r.json().catch(() => null);
-      if (!data || typeof data !== "object" || data.status === "ERROR") return { error: (data && data.msg) || ("HTTP " + r.status), count: total };
-      const n = Object.keys(data).length;
-      total += n;
-      if (n < 1000) break;
-      offset += 1000;
-      if (offset > 200000) break;
+      const offsets = Array.from({length: 10}, (_, i) => baseOffset + i * 1000);
+      const counts = await Promise.all(offsets.map(o => pageCount(path, o)));
+      if (counts.some(c => c < 0)) return { error: "fetch failed", count: total };
+      total += counts.reduce((a, b) => a + b, 0);
+      if (counts.some(c => c < 1000)) break;
+      baseOffset += 10000;
+      if (baseOffset > 300000) break;
     }
     return { count: total };
   }
