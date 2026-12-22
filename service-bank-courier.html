@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>銀行有價證券文件遞送服務 | 德安台灣</title>
+<style>
+:root {
+  --primary-color: #0b1622;
+  --secondary-color: #c9971c;
+  --secondary-light: #e6b94a;
+  --bg-light: #f7f8fa;
+  --text-main: #33424f;
+  --text-light: #64748b;
+  --border-hair: #e5e9ee;
+}
+* { box-sizing: border-box; }
+body { font-family: 'Helvetica Neue', Helvetica, Arial, '微軟正黑體', sans-serif; margin:0; padding:0; color: var(--text-main); line-height:1.8; background:#fff; }
+
+/* 統一白底導覽列 */
+header { background: rgba(255,255,255,0.97); padding:15px 8%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-hair); position:sticky; top:0; z-index:1000; backdrop-filter: blur(6px); }
+.logo { display:flex; align-items:center; text-decoration:none; }
+.header-logo-img { height: 75px; width: auto; display: block; }
+nav { display:flex; align-items:center; }
+nav a { margin:0 16px; text-decoration:none; color: var(--text-main); font-weight:600; font-size:14px; letter-spacing:0.5px; transition:color .25s; }
+nav a:hover, nav a.active { color: var(--secondary-color); }
+.btn-login { background: var(--primary-color); color:#fff !important; padding:10px 24px; border-radius:30px; margin-left:8px !important; font-size:13px !important; }
+.btn-login:hover { background: var(--secondary-color) !important; }
+
+.page-banner { background: var(--primary-color); padding:70px 8% 50px; text-align:center; }
+.page-banner .eyebrow { color: var(--secondary-light); font-size:13px; font-weight:700; letter-spacing:4px; text-transform:uppercase; margin-bottom:14px; }
+.page-banner h1 { color:#fff; font-size:34px; margin:0; font-weight:700; }
+
+.jump-nav { position:sticky; top:105px; background:#fff; border-bottom:1px solid var(--border-hair); z-index:900; display:flex; justify-content:center; gap:8px; padding:14px 8%; flex-wrap:wrap; }
+.jump-nav a { text-decoration:none; color: var(--primary-color); font-size:13.5px; font-weight:600; padding:8px 18px; border-radius:30px; border:1px solid var(--border-hair); transition: all .25s; }
+.jump-nav a:hover { border-color: var(--secondary-color); color: var(--secondary-color); }
+
+section.service-block { padding:80px 8%; border-bottom:1px solid var(--border-hair); scroll-margin-top:160px; }
+section.service-block:nth-child(even) { background: var(--bg-light); }
+.svc-head { display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+.svc-head .num { color: var(--secondary-color); font-weight:800; font-size:14px; letter-spacing:2px; }
+.svc-head h2 { margin:0; color: var(--primary-color); font-size:26px; }
+.svc-intro { color: var(--text-light); font-size:15.5px; max-width:720px; margin-bottom:30px; }
+.svc-grid { display:flex; gap:44px; flex-wrap:wrap; align-items:flex-start; }
+.svc-img { flex:1; min-width:280px; }
+
+/* 針對快遞員照片的質感微調樣式 */
+.svc-img img.refined-photo { 
+  width: 100%; 
+  border-radius: 8px; 
+  box-shadow: 0 20px 40px rgba(11,22,34,.12); 
+  border: 1px solid var(--border-hair);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.svc-img img.refined-photo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 50px rgba(11,22,34,.18);
+}
+
+.svc-img img { width:100%; border-radius:4px; box-shadow:0 15px 30px rgba(11,22,34,.1); }
+.svc-detail { flex:1.3; min-width:300px; }
+.svc-detail h3 { color: var(--primary-color); font-size:16px; margin:0 0 12px; }
+.svc-detail ul { margin:0 0 22px; padding-left:18px; color: var(--text-light); font-size:14.5px; }
+.svc-detail li { margin-bottom:9px; }
+.svc-note { color: var(--text-light); font-style:italic; font-size:13.5px; }
+.svc-table { width:100%; border-collapse:collapse; margin-bottom:22px; font-size:14px; }
+.svc-table th, .svc-table td { padding:10px 12px; border-bottom:1px solid var(--border-hair); text-align:left; }
+.svc-table th { background:#fff; color: var(--primary-color); font-weight:700; font-size:12.5px; letter-spacing:.5px; }
+
+/* 統一企業頁尾 */
+footer { background: var(--primary-color); color:#94a3b8; }
+.footer-top { padding:60px 8% 40px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; }
+.footer-brand p { font-size:14px; color:#94a3b8; margin-top:16px; max-width:320px; }
+.footer-logo-img { width: 100%; max-width: 320px; height: auto; display: block; }
+.footer-col h4 { color:#fff; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin:0 0 18px; font-weight:700; }
+.footer-col ul { list-style:none; margin:0; padding:0; }
+.footer-col li { margin-bottom:10px; }
+.footer-col a { color:#94a3b8; text-decoration:none; font-size:14px; }
+.footer-col a:hover { color: var(--secondary-color); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding:20px 8%; text-align:center; font-size:13px; color:#64748b; }
+
+@media (max-width:900px) {
+  .footer-top { grid-template-columns:1fr; }
+  nav a:not(.btn-login) { display:none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">
+    <img class="header-logo-img" src="螢幕擷取畫面_2024-03-04_090807.png" alt="Transnational Group">
+  </a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於我們</a>
+    <a href="services.html" class="active">服務項目</a>
+    <a href="global.html">全球據點</a>
+    <a href="products.html">產品方案</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="portal.html" class="btn-login">線上服務</a>
+  </nav>
+</header>
+
+<div class="page-banner">
+  <p class="eyebrow">Bank Courier Services</p>
+  <h1>銀行有價證券文件遞送服務</h1>
+</div>
+
+<div class="jump-nav">
+  <a href="services.html">全部服務</a>
+  <a href="service-bank-courier.html" style="border-color:var(--secondary-color);color:var(--secondary-color)">銀行有價證券文件遞送服務</a>
+  <a href="service-gdm.html">非固定快遞服務（GDM）</a>
+  <a href="service-fmtec.html">FMTec 智能安全箱</a>
+  <a href="service-mailroom.html">收發室管理服務</a>
+</div>
+
+<section class="service-block" id="bank-courier">
+  <div class="svc-head"><span class="num">01</span><h2>銀行有價證券文件遞送服務</h2></div>
+  <p class="svc-intro">金融機構每日往來的票據、有價證券與重要文件，承載的是客戶的信任。德安台灣秉持「袋不離身」的核心政策，提供銀行業界最高規格的安全遞送服務。</p>
+  <div class="svc-grid">
+    <div class="svc-img"><img src="快遞員.png" alt="銀行有價證券文件遞送" class="refined-photo"></div>
+    <div class="svc-detail">
+      <h3>核心保障</h3>
+      <ul>
+        <li>袋不離身政策：外務人員全程隨身攜帶重要文件，絕不放置於機車車廂，避免遺失風險，同時符合個資法規範</li>
+        <li>Envopak國際保密袋／鎖：採用英國原廠保密袋與保密鎖，遞送過程全程高規格封緘，交付點前不得拆封</li>
+        <li>雙重簽收機制：交接明細表＋保密鎖號碼核對，寄件與收件雙方皆須簽章確認</li>
+        <li>內外部稽核：每月電話路線抽查、巡查路線、保密鎖控管；每年舉辦一次緊急應變計畫演練（BCP Plan）</li>
+        <li>內部緊急通報機制：如遇突發狀況，第一時間啟動內部通報與搜尋流程，將風險降到最低</li>
+      </ul>
+      <p class="svc-note">適用對象：銀行分行間票據遞送、金融機構委託之文件分送業務</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 8%;text-align:center;background:var(--bg-light)">
+  <h2 style="color:var(--primary-color);margin:0 0 14px">需要這項服務？</h2>
+  <p style="color:var(--text-light);margin:0 0 26px">歡迎來電 (02) 2351-0808，或透過線上叫件與我們聯繫。</p>
+  <a href="order.html" style="display:inline-block;background:var(--primary-color);color:#fff;text-decoration:none;padding:13px 34px;border-radius:30px;font-weight:700;margin:0 6px">線上叫件</a>
+  <a href="contact.html" style="display:inline-block;background:#fff;color:var(--primary-color);border:1px solid var(--border-hair);text-decoration:none;padding:13px 34px;border-radius:30px;font-weight:700;margin:0 6px">聯絡我們</a>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img class="footer-logo-img" src="螢幕擷取畫面_2024-03-04_090807.png" alt="Transnational Group">
+      <p>新加坡商德安中華有限公司台灣分公司，承襲集團四十餘年經驗、深耕台灣金融安全物流三十餘年，是台灣金融業最值得信賴的合作夥伴。</p>
+    </div>
+    <div class="footer-col">
+      <h4>核心服務</h4>
+      <ul>
+        <li><a href="service-bank-courier.html">銀行有價證券文件遞送</a></li>
+        <li><a href="service-gdm.html">非固定快遞服務（GDM）</a></li>
+        <li><a href="service-fmtec.html">FMTec 智能安全箱</a></li>
+        <li><a href="service-mailroom.html">收發室管理服務</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>快速連結</h4>
+      <ul>
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="about.html">關於我們</a></li>
+        <li><a href="services.html">服務項目</a></li>
+        <li><a href="global.html">全球據點</a></li>
+        <li><a href="products.html">產品方案</a></li>
+        <li><a href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 新加坡商德安中華有限公司 台灣分公司 All Rights Reserved．transnational.com.tw</div>
+</footer>
+
+<!-- 手機版漢堡選單（2026-12-22 補） -->
+<style>
+.menu-toggle{display:none}
+@media (max-width:900px){
+  .menu-toggle{display:block;background:none;border:1px solid #cbd5e1;border-radius:8px;font-size:20px;line-height:1;padding:8px 12px;cursor:pointer;color:inherit}
+  header{flex-wrap:wrap}
+  header nav{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:10px 0}
+  header nav.open{display:flex}
+  header nav.open a{display:block;margin:8px 0}
+}
+</style>
+<script>
+(function(){
+  var nav=document.querySelector('header nav');
+  if(!nav||document.querySelector('.menu-toggle'))return;
+  var btn=document.createElement('button');
+  btn.className='menu-toggle';btn.type='button';btn.textContent='\u2630';
+  btn.setAttribute('aria-label','開啟選單');btn.setAttribute('aria-expanded','false');
+  nav.parentNode.insertBefore(btn,nav);
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=open?'\u2715':'\u2630';
+  });
+})();
+</script>
+</body>
+</html>
