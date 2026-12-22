@@ -28,12 +28,14 @@ module.exports = async (req, res) => {
     const root = await rootRes.json();
     const tabs = root.TLSTW.children;
     const onlyTab = String((req.query && req.query.tab) || "");
+    const onlySheet = String((req.query && req.query.sheet) || "");
     const result = [];
     for (const [path, tab] of Object.entries(tabs)) {
       if (onlyTab && path !== onlyTab) continue;
       for (const [idx, ch] of Object.entries(tab.children || {})) {
         if (ch.type !== "sheet") continue;
         const sheetPath = (path.startsWith("/") ? path : "/" + path) + "/" + idx;
+        if (onlySheet && sheetPath !== onlySheet) continue;
         const c = await countSheet(sheetPath);
         result.push({ tab: tab.name, sheet: ch.name, path: sheetPath, ...c });
       }
