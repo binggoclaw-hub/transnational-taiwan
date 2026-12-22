@@ -12,10 +12,19 @@ module.exports = async (req, res) => {
   const headers = { Authorization: "Basic " + apiKey };
   const sheet = String((req.query && req.query.sheet) || "");
   try {
-    const url = sheet ? base + sheet + "/metadata/schema?api" : base + "?api&v=3";
+    const url = sheet ? base + sheet + "?api&v=3&limit=3&subtables=false" : base + "?api&v=3";
     const r = await fetch(url, { headers });
     const text = await r.text();
     let data; try { data = JSON.parse(text); } catch { data = { raw: text.slice(0, 3000) }; }
+    if (sheet && data && typeof data === "object") {
+      // 只回欄位名稱與型別線索，不回任何紀錄內容
+      const records = Object.values(data).filter(v => v && typeof v === "object");
+      const fields = {};
+      for (const rec of records) for (const [k,v] of Object.entries(rec)) {
+        if (!(k in fields)) fields[k] = Array.isArray(v) ? "array" : typeof v;
+      }
+      return res.status(200).json({ ok: true, status: r.status, recordSampleCount: records.length, fields });
+    }
     return res.status(200).json({ ok: true, status: r.status, data });
   } catch (e) {
     return res.status(502).json({ ok: false, error: String(e && e.message || e) });
