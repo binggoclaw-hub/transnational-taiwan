@@ -1,4 +1,6 @@
-// 一次性唯讀查詢：統計各表單筆數（不回紀錄內容）
+// 唯讀查詢小程式（賓果核准保留）：
+// - 預設：統計各表單筆數（不回紀錄內容）
+// - mode=records&sheet=/-/1&limit=&offset=：唯讀回傳叫件表紀錄（僅限叫件表/測試表）
 // 保護：需帶 ?token= 且與環境變數 SCHEMA_TOKEN2 相符；未設 SCHEMA_TOKEN2 時一律關閉。
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -9,6 +11,23 @@ module.exports = async (req, res) => {
   if (!apiKey) return res.status(503).json({ ok: false, error: "no ragic key" });
   const base = "https://ap9.ragic.com/TLSTW";
   const headers = { Authorization: "Basic " + apiKey };
+  const mode = String((req.query && req.query.mode) || "");
+  if (mode === "records") {
+    const sheet = String((req.query && req.query.sheet) || "");
+    if (!["/-/1", "/-/10"].includes(sheet)) return res.status(400).json({ ok: false, error: "sheet not allowed" });
+    const limit = Math.min(Math.max(parseInt(req.query.limit || "100", 10) || 100, 1), 1000);
+    const offset = Math.max(parseInt(req.query.offset || "0", 10) || 0, 0);
+    const order = String((req.query && req.query.order) || "");
+    let url = `${base}${sheet}?api&v=3&limit=${limit}&offset=${offset}&subtables=false`;
+    if (order) url += `&order=${encodeURIComponent(order)}`;
+    try {
+      const r = await fetch(url, { headers });
+      const data = await r.json().catch(() => null);
+      return res.status(200).json({ ok: true, sheet, limit, offset, data });
+    } catch (e) {
+      return res.status(502).json({ ok: false, error: String(e && e.message || e) });
+    }
+  }
   async function existsAt(path, offset) {
     const r = await fetch(`${base}${path}?api&v=3&limit=1&offset=${offset}&subtables=false&listing=true`, { headers });
     const data = await r.json().catch(() => null);
@@ -16,7 +35,6 @@ module.exports = async (req, res) => {
     return Object.keys(data).length > 0;
   }
   async function countSheet(path) {
-    // 二分搜尋總筆數：每次只抓 1 筆，快速且不回內容
     let lo = 0, hi = 1;
     while (true) {
       const e = await existsAt(path, hi - 1);
